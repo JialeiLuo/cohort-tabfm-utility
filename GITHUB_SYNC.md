@@ -14,4 +14,4 @@ The helper checks privacy before publishing, refuses to overwrite unmerged remot
 
 The portable GitHub CLI is installed locally at .tools/gh (ignored by Git). A new clone needs GitHub CLI installed and authenticated, plus the Python research environment recreated from its recorded dependencies. Existing absolute paths and environment symlinks are laptop-specific; they are documented rather than uploaded as environments.
 
-Initial publication status: pending GitHub authentication and verified upload. PROGRESS.md records the current publication state.
+Repository: [JialeiLuo/cohort-tabfm-utility](https://github.com/JialeiLuo/cohort-tabfm-utility). Visibility was independently verified as private before the initial upload. This initial setup publishes the complete local research snapshot; subsequent milestones use the sync helper and verify remote main afterward.
