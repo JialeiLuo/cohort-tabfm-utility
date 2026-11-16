@@ -1,0 +1,8 @@
+{
+  "seed_condition_rows": 70,
+  "unique_seed_conditions": 70,
+  "all_probability_arrays_correct_shape": true,
+  "oracle_expected_loss_lower_bounds_checked": true,
+  "reference_self_KL_zero_checked": true,
+  "log_regret_identity_checked_during_run": true
+}

@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "n_context": 256,
+  "n_test": 512,
+  "process": "X ~ Normal(0,1); Y|X=x ~ Bernoulli(sigmoid(2x))",
+  "model": "TabPFN V2, CPU, 2 estimators",
+  "python": "3.12.14",
+  "versions": {
+    "tabpfn": "6.4.1",
+    "torch": "2.2.2",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "scikit-learn": "1.6.1"
+  },
+  "notes": "One seed only. Natural logs. KL clipped at 1e-12. Test inputs iid from original P_X. Label-noise candidates share reference X. Clean baseline is independent. Brier uses binary convention. No significance claims."
+}

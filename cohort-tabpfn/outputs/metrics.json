@@ -1,0 +1,24 @@
+{
+  "dataset": "sklearn Iris",
+  "seed": 42,
+  "train_rows": 105,
+  "test_rows": 45,
+  "features": 4,
+  "device": "cpu",
+  "n_estimators": 2,
+  "accuracy": 0.9555555555555556,
+  "log_loss": 0.08557993595659427,
+  "baseline_accuracy": 0.3333333333333333,
+  "baseline_log_loss": 1.0986122886681096,
+  "elapsed_seconds": 1.8695407640043413,
+  "python": "3.12.12",
+  "architecture": "x86_64",
+  "versions": {
+    "tabpfn": "2.0.9",
+    "torch": "2.2.2",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.17.1"
+  },
+  "interpretation": "Single-split installation smoke test; not evidence about synthetic-data utility."
+}

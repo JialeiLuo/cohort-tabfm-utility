@@ -1,0 +1,17 @@
+# Private GitHub research archive
+
+User instruction (16 November 2026): keep all cohort research work in a private GitHub repository and update it after each completed work milestone.
+
+Code, notebooks, research notes, progress records, environment lockfiles, experiment datasets/predictions, metrics, plots and logs are versioned. Dependencies, caches and downloaded third-party model weights stay local; their versions and checkpoint hashes are recorded. Credentials are never committed.
+
+After completing and inspecting a milestone, update PROGRESS.md, then run from this folder:
+
+```sh
+python3 scripts/sync_github.py --message "Describe the completed milestone"
+```
+
+The helper checks privacy before publishing, refuses to overwrite unmerged remote work, commits changes, pushes main, and verifies the remote commit and privacy afterward. This is an instruction for each work session, not a background watcher of arbitrary filesystem edits.
+
+The portable GitHub CLI is installed locally at .tools/gh (ignored by Git). A new clone needs GitHub CLI installed and authenticated, plus the Python research environment recreated from its recorded dependencies. Existing absolute paths and environment symlinks are laptop-specific; they are documented rather than uploaded as environments.
+
+Initial publication status: pending GitHub authentication and verified upload. PROGRESS.md records the current publication state.

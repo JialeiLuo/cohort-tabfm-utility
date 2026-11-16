@@ -1,0 +1,41 @@
+{
+  "phase": 2,
+  "n_reference": 200,
+  "n_test": 2000,
+  "n_features": 2,
+  "dgp": "X1,X2 iid N(0,1); Y|X ~ Bernoulli(sigmoid(2X1+X2))",
+  "data_seed": 42,
+  "rng": "NumPy SeedSequence(42).spawn(3): child 0 reference; child 1 test; child 2 reserved for synthetic base. Each sample draws X then Y.",
+  "model_seed": 42,
+  "python": "3.12.14",
+  "python_executable": "/Users/luojialei/Desktop/ChatGPT/Codex/Cohort Project/work/tabpfn-py312/bin/python",
+  "versions": {
+    "tabpfn": "6.4.1",
+    "torch": "2.2.2",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "scikit-learn": "1.6.1"
+  },
+  "checkpoint": "/Users/luojialei/Desktop/ChatGPT/Codex/Cohort Project/work/model-cache/tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+  "checkpoint_sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49",
+  "parameter_sha256_before_predict": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+  "parameter_sha256_after_predict": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+  "test_x_sha256": "3bcd3c535193b02286ee28e3ecf87552bc41677f8c8c8bf285c4f80da3318167",
+  "device": "cpu",
+  "n_estimators": 2,
+  "torch_threads": 4,
+  "elapsed_seconds": 3.6505592969988356,
+  "reference_positive_fraction": 0.49,
+  "test_positive_fraction": 0.5065,
+  "conventions": "Natural logs. Scalar binary Brier. Numerical probabilities clipped at 1e-12 and renormalised. Expected scores integrate Y under known truth at each sampled X; expectation over original P_X is approximated by the 2000 test inputs.",
+  "limitations": "One context seed. Fresh reference/test draw, not a nested continuation of Phase 1; scores must not be used as a 100-vs-200 context comparison. No synthetic context or corruption is evaluated yet.",
+  "checks": {
+    "correct_shapes": true,
+    "classes_0_1": true,
+    "finite_normalised_probabilities": true,
+    "parameters_unchanged_by_prediction": true,
+    "parameters_match_phase1": true,
+    "proper_score_regret_identities": true,
+    "test_labels_not_passed_to_model": true
+  }
+}

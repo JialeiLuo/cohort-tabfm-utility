@@ -1,0 +1,33 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "model_seed": 42,
+  "n_context": 256,
+  "n_test": 512,
+  "process": "X ~ Normal(0,1); Y|X=x ~ Bernoulli(sigmoid(2x))",
+  "model": "TabPFN V2; CPU; 2 estimators; 4 torch threads",
+  "checkpoint": "/Users/luojialei/Desktop/ChatGPT/Codex/Cohort Project/work/model-cache/tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+  "checkpoint_sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49",
+  "python": "3.12.14",
+  "versions": {
+    "tabpfn": "6.4.1",
+    "torch": "2.2.2",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "scikit-learn": "1.6.1"
+  },
+  "design": "Each seed independently samples reference, independent clean context and test set. Noise contexts share reference X and nested label flips. All conditions share the same test set within a seed. Ensemble seed stays 42.",
+  "conventions": "Natural logs; KL over labels then mean over original-population test inputs; probability floor 1e-12. Brier uses scalar binary convention. Expected scores integrate Y analytically but average X by Monte Carlo.",
+  "limitations": "Ten data seeds; one DGP, context size and fixed probe/checkpoint. Descriptive variability, no significance claims or calibrated diagnostic thresholds. Corrupted contexts are controlled interventions, not learned synthetic generators.",
+  "elapsed_seconds": 38.34799967399886
+}

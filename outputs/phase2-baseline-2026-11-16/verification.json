@@ -1,0 +1,17 @@
+{
+  "metrics_recomputed_from_saved_arrays": true,
+  "reference_csv_rows": 200,
+  "test_csv_rows": 2000,
+  "all_runtime_checks": {
+    "correct_shapes": true,
+    "classes_0_1": true,
+    "finite_normalised_probabilities": true,
+    "parameters_unchanged_by_prediction": true,
+    "parameters_match_phase1": true,
+    "proper_score_regret_identities": true,
+    "test_labels_not_passed_to_model": true
+  },
+  "mean_absolute_probability_error": 0.043500485163579974,
+  "p95_absolute_probability_error": 0.15150032787358184,
+  "maximum_absolute_probability_error": 0.4937691777552159
+}

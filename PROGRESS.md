@@ -1,0 +1,100 @@
+# Cohort Project — Research Progress
+
+Updated: 16 November 2026 (Europe/London).
+
+## Current phase and governing instructions
+
+Phase 2 baseline is executed, verified and inspected. The user requested continuation after the Phase 1 explanation; independent understanding is not claimed as assessed. Next execution milestone: Phase 3 independent synthetic contexts and paired label flips.
+
+The user's full supplied checklist is preserved in RESEARCH_PIPELINE.md. It supersedes the provisional continuation reconstructed earlier from incomplete chat references. This PROGRESS.md records verified work and is the current status record; the supplied checklist is preserved verbatim.
+
+## Phase 1 checklist
+
+- [x] 1.1 Basic TabPFN usage reviewed; labelled context versus query/test inputs explained. See outputs/phase1-context-sizes-2026-11-16/EXPLANATION.md.
+- [x] 1.2 Existing Python environments installed and executed successfully; no reinstallation performed.
+- [x] 1.3 Binary classification with two Gaussian features executed using the specified logistic DGP.
+- [x] 1.4 predict_proba arrays, class ordering, normalisation and actual query examples inspected.
+- [x] 1.5 Probabilities compared with the known true conditional; both KL directions and proper losses saved.
+- [x] 1.6 Nested context sizes 20/50/100 compared on identical independent test inputs.
+- [x] 1.7 Standard inference fit() versus task-specific training explained; loaded neural state hashes verified identical across sizes and unchanged by prediction.
+- [ ] Completion check: user can independently supply context/query arrays and explain their meaning. Not assumed complete from automated execution.
+
+## Environment and version decision
+
+Research environment: work/tabpfn-py312/bin/python (a Desktop-accessible symlink to the original isolated environment). Python 3.12.14; TabPFN package 6.4.1; PyTorch 2.2.2; NumPy 1.26.4; SciPy 1.14.1; scikit-learn 1.6.1. Explicit V2 checkpoint: work/model-cache/tabpfn-v2-classifier-finetuned-zk73skhh.ckpt, SHA256 cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49. Use this combination consistently for continuing research unless a separate version comparison is deliberately designed.
+
+Separate installation example: cohort-tabpfn/.venv/bin/python; Python 3.12.12; TabPFN 2.0.9; a different V2 checkpoint. This remains available, but its Iris results are not pooled with research results. Package and model version numbers are different concepts.
+
+## Experiments already executed
+
+1. Original one-dimensional pilot (19 October): outputs/tabpfn_pilot.py and outputs/pilot_results.csv. Logistic sigmoid(2x); 256-row contexts; 512 test rows; reference, independent clean, copied-reference label noise at 10%/30%. One seed.
+2. Iris installation example (16 November): cohort-tabpfn/toy_classification.py; 105/45 split; 43/45 correct, log loss 0.08558. Multiclass installation check, not the requested binary known-truth baseline.
+3. Repeated exploratory one-dimensional study (16 November): outputs/utility_study.py and outputs/utility-study-2026-11-16/. Ten data seeds, original research environment, 10%/30%/50% copied-reference noise, oracle and constant controls; all results inspected. Seed-42 metrics reproduced earlier output within about 1e-6. This study was run before the full pipeline became available. It is not the prescribed independent-synthetic-context design.
+4. Phase 1 context-size study (16 November): outputs/phase1_context_sizes.py and outputs/phase1-context-sizes-2026-11-16/. Two independent Gaussian features; sigmoid(2X1+X2); context sizes 20/50/100; 512 common test rows; one context draw; no corruption. Saved data/probabilities, metrics, examples, plot, version/checkpoint metadata and execution log. Output and figure inspected before marking completed.
+
+## Phase 1 results and interpretation
+
+| Context rows | Observed accuracy | Expected log loss | Expected binary Brier | Mean KL(truth || model) |
+|---|---:|---:|---:|---:|
+| 20 | 70.12% | 0.64163 | 0.21773 | 0.20162 |
+| 50 | 75.98% | 0.48459 | 0.15855 | 0.04458 |
+| 100 | 80.08% | 0.44904 | 0.14558 | 0.00903 |
+
+Oracle expected log loss: 0.44001. Oracle expected binary Brier: 0.14278. Expected loss averages Y analytically conditional on sampled test X; it is not an exact population integral over X. In this draw, larger contexts improve average probability forecasts substantially. At (-1,0), true probability is 0.1192; predictions at n=20/50/100 are 0.5182/0.2183/0.1234. More data does not improve every query: (1,0) is a counterexample between 50 and 100 rows. One draw does not establish a general monotonic trend.
+
+## Outstanding tasks by phase
+
+- Phase 2: complete (2.1–2.7). The prescribed 200-row reference and independent 2,000-row test baseline ran successfully; saved arrays, scores, both KL directions and probability plot were inspected. See outputs/phase2-baseline-2026-11-16/REPORT.md.
+- Phase 3: follow the supplied independent 200-row synthetic base design, nested flips at 0/0.05/0.10/0.20/0.30/0.50, ten seeds, then one justified second corruption mechanism. Earlier copied-reference corruptions are exploratory and do not replace these tasks.
+- Phase 4: implement explicit signed/absolute paired utility gaps and requested plots for the prescribed two-feature design. Earlier studies contain component metrics but are not completion of this full phase.
+- Phase 5: investigate cross-mechanism patterns and context-size effects across seeds; no universal small/large threshold or general reliability claim has been established. A second TabFM is optional and has not been installed.
+- Phase 6: log-score/KL and binary-Brier identities have been explained and numerically checked in exploratory work. Sufficient conditions, a completed theoretical result and comparison with prescribed experiments remain open.
+
+## Research observations retained from exploratory work
+
+Across ten one-dimensional data seeds, independent clean context improved expected log loss relative to reference in 6/10 runs while disagreeing with it. Expected log loss was monotone over reference/10%/30%/50% noise in 9/10 runs. Accuracy changed much less than probability scores at 30% corruption. At seed 43, 10% corrupted context improved expected log loss over the finite reference. These observations motivate questions; they are not confirmed findings for the newly specified DGP/design.
+
+## Problems and resolutions
+
+- Original ChatGPT assistant messages exposed only reference placeholders. Earlier pipeline reconstruction was provisional; the pasted full instructions now govern the work. The proposed missing-region experiment is deferred, not silently treated as the next phase.
+- Two functioning package/checkpoint combinations existed. Their identity and different purposes are documented; research continuation uses the original 6.4.1/V2 setup without reinstalling anything.
+- Context-size comparison was missing; it is now executed and inspected. Prior experiments were not rerun unnecessarily or overwritten.
+- Desktop writes require environment approval; new artifacts were saved within the authorised Cohort Project folder. No synced sources were edited.
+- No model-access or network downloads were required for this milestone; the checkpoint was already present.
+
+## Theoretical questions motivated by observed results
+
+1. How much diagnostic reliability depends on the truth error of q_D: even uncorrupted small contexts can give poor probability forecasts.
+2. Why accuracy can hide probability errors: a decision uses the side of 0.5, while proper losses assess the full forecast probability.
+3. How to distinguish context-sampling variation from corruption: independent clean synthetic baseline plus paired corruption levels, with a common original-population test set and fixed neural weights.
+
+## Next actions
+
+The next execution milestone is Phase 3 label-noise experiments: independent 200-row synthetic base contexts, corruption levels 0/0.05/0.10/0.20/0.30/0.50, fixed reference/test inputs per seed, then ten seeds. Reuse the saved seed-42 Phase 2 reference probabilities and data instead of rerunning that reference. Use the baseline script's separate RNG streams. Distinguish clean synthetic sampling variation from added corruption. Keep the research environment/checkpoint fixed; inspect outputs and update this log before choosing the second corruption mechanism. Do not launch all remaining phases as one batch.
+
+## Milestone log
+
+- 16 November 2026: inspected earlier installation and exploratory experiments; saved full supplied pipeline; executed missing two-feature 20/50/100 context comparison; verified probabilities and frozen neural state; inspected scores and plot; wrote EXPLANATION.md and this progress record. Next: Phase 2 baseline after the Phase 1 progress check.
+
+## Phase 2 checklist and inspected results
+
+- [x] 2.1 Two-feature DGP implemented/reused.
+- [x] 2.2 200-row reference context generated and saved.
+- [x] 2.3 Independent original-population test set with 2,000 rows generated and saved.
+- [x] 2.4 True conditional probabilities computed and saved.
+- [x] 2.5 Fixed TabPFN reference predictions executed and saved.
+- [x] 2.6 Log loss and scalar binary Brier computed, including conditionally expected scores and oracle/constant benchmarks.
+- [x] 2.7 Both reference/truth KL directions computed and inspected.
+- [x] Completion check: reference error before corruption is quantified; no universal pass/fail threshold is asserted.
+
+Reference accuracy: 78.30%. Observed log loss: 0.44193. Expected log loss: 0.44182 versus oracle 0.42774 and constant 0.69315. Expected binary Brier: 0.14358 versus oracle 0.13842 and constant 0.25. Mean_X KL(p||q_D)=0.01408 equals expected excess log loss; mean_X KL(q_D||p)=0.01363 is a separate quantity. Mean absolute class-1 probability error is 0.04350. The average reference forecast is informative but not exact; individual prediction errors remain. One context seed does not establish reliability or a passing tolerance.
+
+Experiment 5: outputs/phase2_baseline.py; results in outputs/phase2-baseline-2026-11-16/. Complete reference/test CSVs, NPZ arrays, metrics, metadata, verification, plot, report and execution log were saved. Model parameters match Phase 1 and were unchanged by inference. Output shapes, probability normalisation, saved-array score recomputation and proper-score identities passed. This is a fresh reference/test draw, so it is not an additional point on the nested Phase 1 size comparison.
+
+Phase 2 interpretation: KL(q_D||q_D)=0 despite nonzero truth error. Future reference disagreement must therefore be evaluated alongside signed true-utility gaps and clean-synthetic sampling variation. The baseline supplies the quantities needed to do that, but no candidate-context reliability conclusion is possible yet.
+
+Milestone log — 16 November 2026: user requested continuation; completed only Phase 2, inspected results and plot, updated this record. No new package installation, model download or access credentials were required. Phase 3 remains pending.
+
+## Private GitHub archive instruction — 16 November 2026
+
+The user requested a private GitHub repository with updates after each work milestone. Git history, excludes, a privacy-verifying sync helper and persistent AGENTS.md instructions are being prepared. Initial publication is pending authentication; no upload is claimed yet. Dependencies and downloaded model weights stay local; all research outputs and reproducibility records are included. See GITHUB_SYNC.md.

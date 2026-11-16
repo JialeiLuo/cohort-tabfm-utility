@@ -1,0 +1,68 @@
+{
+  "phase": 1,
+  "context_sizes": [
+    20,
+    50,
+    100
+  ],
+  "n_test": 512,
+  "n_features": 2,
+  "dgp": "X1,X2 iid N(0,1); Y|X ~ Bernoulli(sigmoid(2X1+X2))",
+  "context_seed": 42,
+  "test_seed": 20261116,
+  "model_seed": 42,
+  "device": "cpu",
+  "n_estimators": 2,
+  "torch_threads": 4,
+  "design": "Nested prefixes of one 100-row context; identical independent test inputs/labels across sizes. One data seed; no corruption. Extra query examples and x2=0 slice are for explanation only, excluded from metrics.",
+  "checkpoint": "/Users/luojialei/Desktop/ChatGPT/Codex/Cohort Project/work/model-cache/tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+  "checkpoint_sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49",
+  "python": "3.12.14",
+  "python_executable": "/Users/luojialei/Desktop/ChatGPT/Codex/Cohort Project/work/tabpfn-py312/bin/python",
+  "versions": {
+    "tabpfn": "6.4.1",
+    "torch": "2.2.2",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "scikit-learn": "1.6.1"
+  },
+  "elapsed_seconds": 3.116367889000685,
+  "checks": [
+    {
+      "context_size": 20,
+      "test_inputs_sha256": "4de8f0df097a45a2f78509ed92a307aa636ca2b4e2cf5e698e508ffa9f100a0e",
+      "parameter_sha256_before_predict": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+      "parameter_sha256_after_predict": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+      "probability_shape": [
+        512,
+        2
+      ],
+      "probabilities_finite_and_normalised": true
+    },
+    {
+      "context_size": 50,
+      "test_inputs_sha256": "4de8f0df097a45a2f78509ed92a307aa636ca2b4e2cf5e698e508ffa9f100a0e",
+      "parameter_sha256_before_predict": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+      "parameter_sha256_after_predict": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+      "probability_shape": [
+        512,
+        2
+      ],
+      "probabilities_finite_and_normalised": true
+    },
+    {
+      "context_size": 100,
+      "test_inputs_sha256": "4de8f0df097a45a2f78509ed92a307aa636ca2b4e2cf5e698e508ffa9f100a0e",
+      "parameter_sha256_before_predict": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+      "parameter_sha256_after_predict": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+      "probability_shape": [
+        512,
+        2
+      ],
+      "probabilities_finite_and_normalised": true
+    }
+  ],
+  "parameter_hash_same_across_sizes": true,
+  "conventions": "Natural logs; binary scalar Brier; probabilities clipped at 1e-12 and renormalised for scores/KL; expected scores integrate Y analytically at the fixed sampled test X.",
+  "limitations": "One nested context draw, not a context-size learning curve averaged across draws. Query labels are excluded from model inputs. This is not Phase 2: no 200-row reference or 2000-row test set was run."
+}

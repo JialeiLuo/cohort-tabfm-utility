@@ -1,0 +1,22 @@
+# Local environments and downloaded model assets
+work/
+.tools/
+**/.venv/
+**/.cache/
+**/models/
+**/__pycache__/
+*.py[cod]
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+.DS_Store
+.Rhistory
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key

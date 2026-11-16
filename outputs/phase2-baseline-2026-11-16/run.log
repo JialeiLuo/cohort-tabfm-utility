@@ -1,0 +1,45 @@
+[
+  {
+    "predictor": "reference_tabpfn",
+    "observed_accuracy": 0.783,
+    "expected_accuracy": 0.7926131182479176,
+    "observed_log_loss": 0.4419318476258041,
+    "expected_log_loss": 0.4418207661085887,
+    "expected_excess_log_loss": 0.014083566368600475,
+    "observed_binary_brier": 0.14467913697976,
+    "expected_binary_brier": 0.1435812550406019,
+    "binary_brier_regret": 0.005163388520710632,
+    "kl_truth_predictor": 0.014083566368600468,
+    "kl_predictor_truth": 0.013634357066865254,
+    "probability_mae": 0.04350048456892411
+  },
+  {
+    "predictor": "oracle_truth",
+    "observed_accuracy": 0.7965,
+    "expected_accuracy": 0.8004717504559439,
+    "observed_log_loss": 0.42594853059323284,
+    "expected_log_loss": 0.42773719973998825,
+    "expected_excess_log_loss": 0.0,
+    "observed_binary_brier": 0.13851549870484836,
+    "expected_binary_brier": 0.13841786651989127,
+    "binary_brier_regret": 0.0,
+    "kl_truth_predictor": 0.0,
+    "kl_predictor_truth": 0.0,
+    "probability_mae": 0.0
+  },
+  {
+    "predictor": "constant_0.5",
+    "observed_accuracy": 0.4935,
+    "expected_accuracy": 0.501000370353956,
+    "observed_log_loss": 0.6931471805599454,
+    "expected_log_loss": 0.6931471805599454,
+    "expected_excess_log_loss": 0.26540998081995715,
+    "observed_binary_brier": 0.25,
+    "expected_binary_brier": 0.25,
+    "binary_brier_regret": 0.11158213348010873,
+    "kl_truth_predictor": 0.26540998081995715,
+    "kl_predictor_truth": 0.4586028975949169,
+    "probability_mae": 0.3004717504559438
+  }
+]
+All Phase 2 baseline verification checks passed.

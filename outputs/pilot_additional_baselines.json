@@ -1,0 +1,8 @@
+{
+  "note": "Additional analytical baseline calculation on the reconstructed same test inputs; no TabPFN inference rerun. Not a column from the original CSV.",
+  "expected_oracle_binary_brier": 0.14997291321305967,
+  "expected_oracle_log_loss": 0.4572451790854489,
+  "observed_oracle_log_loss": 0.48746442756129027,
+  "constant_half_binary_brier": 0.25,
+  "constant_half_log_loss": 0.6931471805599453
+}

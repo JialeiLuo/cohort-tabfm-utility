@@ -1,0 +1,51 @@
+Fitting TabPFN V2 on Iris: 105 train / 45 held-out test rows, CPU
+/Users/luojialei/.codex/.chatgpt-projects/g-p-6ad498ba1d3081918927dd5c9fe245ed/cohort-tabpfn/.venv/lib/python3.12/site-packages/tabpfn/base.py:89: UserWarning: Downloading model to /Users/luojialei/.codex/.chatgpt-projects/g-p-6ad498ba1d3081918927dd5c9fe245ed/cohort-tabpfn/models/tabpfn-v2-classifier.ckpt.
+  model, _, config_ = load_model_criterion_config(
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: 86c5c12b-083a-4f3b-8cb5-e1df38e45a5f)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: ced94d52-c384-41d8-83d3-c48c436705a9)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: 27ed4f95-db09-423f-990f-0843d52bf71e)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: cfd1588d-4856-40a2-8dc2-424bbc75e080)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: b15723c0-6a91-4d98-8148-fe2e54934cd6)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: a875ce6f-cd86-42af-b857-fa0c176eacda)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt
+Couldn't access the Hub to check for update but local file already exists. Defaulting to existing file. (error: (MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/tabpfn-v2-classifier.ckpt (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: a875ce6f-cd86-42af-b857-fa0c176eacda)'))
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: 58cefda8-9373-40dc-808c-6fbe47177e46)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: 65f38197-5a2e-49c6-9b2f-3ce28f6862ce)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: 1e594fca-b611-4ed4-9d66-1c1868ded680)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: c9e7bc61-7940-4806-8279-41fe10fa9a6a)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: b7550e2a-bc94-45d5-87e6-858ec716507c)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Prior-Labs/TabPFN-v2-clf/resolve/main/config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: d6d752e8-6ef3-4be6-aabb-d265bcc18972)')' thrown while requesting HEAD https://huggingface.co/Prior-Labs/TabPFN-v2-clf/resolve/main/config.json
+Failed to download config.json: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+{
+  "dataset": "sklearn Iris",
+  "seed": 42,
+  "train_rows": 105,
+  "test_rows": 45,
+  "features": 4,
+  "device": "cpu",
+  "n_estimators": 2,
+  "accuracy": 0.9555555555555556,
+  "log_loss": 0.08557993595659427,
+  "baseline_accuracy": 0.3333333333333333,
+  "baseline_log_loss": 1.0986122886681096,
+  "elapsed_seconds": 48.75715683399903,
+  "python": "3.12.12",
+  "architecture": "x86_64",
+  "versions": {
+    "tabpfn": "2.0.9",
+    "torch": "2.2.2",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.17.1"
+  },
+  "interpretation": "Single-split installation smoke test; not evidence about synthetic-data utility."
+}
