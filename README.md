@@ -14,7 +14,7 @@ New unrelated tasks should each get a separate folder under /Users/luojialei/Des
 
 ## Current research and version history
 
-Start with [PROGRESS.md](PROGRESS.md) and [RESEARCH_PIPELINE.md](RESEARCH_PIPELINE.md). The current completed milestone is the two-feature Phase 2 reference baseline in outputs/phase2-baseline-2026-11-16/. Earlier exploratory studies remain preserved separately. The project brief is in reference/cohort_project.pdf.
+Start with [PROGRESS.md](PROGRESS.md) and [RESEARCH_PIPELINE.md](RESEARCH_PIPELINE.md). The latest completed milestone is Phase 3 label-noise tasks 3.1–3.6 across ten seeds; see [the results report](outputs/phase3-label-noise-2026-11-16/REPORT.md). The second corruption mechanism (3.7) is next. The Phase 2 baseline remains in outputs/phase2-baseline-2026-11-16/. Earlier exploratory studies remain preserved separately. The project brief is in reference/cohort_project.pdf.
 
 This folder is maintained in a private GitHub repository. See [GITHUB_SYNC.md](GITHUB_SYNC.md) for what is versioned and the per-milestone update procedure.
 

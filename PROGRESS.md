@@ -4,7 +4,7 @@ Updated: 16 November 2026 (Europe/London).
 
 ## Current phase and governing instructions
 
-Phase 2 baseline is executed, verified and inspected. The user requested continuation after the Phase 1 explanation; independent understanding is not claimed as assessed. Next execution milestone: Phase 3 independent synthetic contexts and paired label flips.
+Phase 3 label-noise milestone (tasks 3.1–3.6) is executed across ten seeds, verified from saved predictions and visually inspected. Task 3.7, a second corruption mechanism, remains open. Next execution milestone: paired label permutation on the same independent synthetic contexts. Independent user understanding is not assumed from automated execution.
 
 The user's full supplied checklist is preserved in RESEARCH_PIPELINE.md. It supersedes the provisional continuation reconstructed earlier from incomplete chat references. This PROGRESS.md records verified work and is the current status record; the supplied checklist is preserved verbatim.
 
@@ -45,8 +45,8 @@ Oracle expected log loss: 0.44001. Oracle expected binary Brier: 0.14278. Expect
 ## Outstanding tasks by phase
 
 - Phase 2: complete (2.1–2.7). The prescribed 200-row reference and independent 2,000-row test baseline ran successfully; saved arrays, scores, both KL directions and probability plot were inspected. See outputs/phase2-baseline-2026-11-16/REPORT.md.
-- Phase 3: follow the supplied independent 200-row synthetic base design, nested flips at 0/0.05/0.10/0.20/0.30/0.50, ten seeds, then one justified second corruption mechanism. Earlier copied-reference corruptions are exploratory and do not replace these tasks.
-- Phase 4: implement explicit signed/absolute paired utility gaps and requested plots for the prescribed two-feature design. Earlier studies contain component metrics but are not completion of this full phase.
+- Phase 3: tasks 3.1–3.6 complete for the exact independent 200-row synthetic-base design and all six flip levels across ten seeds; outputs inspected. Task 3.7 remains: execute and inspect a second mechanism. Earlier copied-reference exploratory corruptions remain separate.
+- Phase 4: log/Brier/accuracy scores, signed/absolute reference utility gaps, gaps versus clean synthetic, both KL directions, JS, truth comparisons, severity plots and diagnostic-versus-utility plots are implemented and inspected for label noise. The multi-mechanism comparison remains pending; no calibrated reliability claim is complete.
 - Phase 5: investigate cross-mechanism patterns and context-size effects across seeds; no universal small/large threshold or general reliability claim has been established. A second TabFM is optional and has not been installed.
 - Phase 6: log-score/KL and binary-Brier identities have been explained and numerically checked in exploratory work. Sufficient conditions, a completed theoretical result and comparison with prescribed experiments remain open.
 
@@ -70,7 +70,7 @@ Across ten one-dimensional data seeds, independent clean context improved expect
 
 ## Next actions
 
-The next execution milestone is Phase 3 label-noise experiments: independent 200-row synthetic base contexts, corruption levels 0/0.05/0.10/0.20/0.30/0.50, fixed reference/test inputs per seed, then ten seeds. Reuse the saved seed-42 Phase 2 reference probabilities and data instead of rerunning that reference. Use the baseline script's separate RNG streams. Distinguish clean synthetic sampling variation from added corruption. Keep the research environment/checkpoint fixed; inspect outputs and update this log before choosing the second corruption mechanism. Do not launch all remaining phases as one batch.
+Next is Phase 3 task 3.7: a controlled label-permutation mechanism that breaks predictive dependencies while preserving synthetic feature rows and label counts. Reuse saved Phase 3 synthetic contexts, original-population test arrays, clean synthetic predictions and reference predictions for all ten seeds; do not refit those controls. Define the permutation protocol and RNG independently of the completed label-flip draws, and report actual changed-label fractions. Inspect the second mechanism before beginning cross-mechanism Phase 4/5 conclusions. Keep model/environment fixed and refresh version records before new inference. Do not launch all remaining phases as one batch.
 
 ## Milestone log
 
@@ -106,3 +106,19 @@ Private archive verification: initial publication completed on 16 November 2026.
 ## Version-record milestone — 16 November 2026
 
 The user requested an explicit GitHub record of Python/TabPFN/etc. Both installed environments were inspected live. Added ENVIRONMENT.md, environments/versions.json, two full dependency snapshots and scripts/record_versions.py. The record distinguishes active research (Python 3.12.14, TabPFN 6.4.1, PyTorch 2.2.2) from the separate Iris example (Python 3.12.12, TabPFN 2.0.9). Exact checkpoint hashes and platform details are included. Persistent instructions now require refreshing version records before new experiments and pushing them with each milestone. No package or model was changed.
+
+## Phase 3 label-noise milestone — 16 November 2026
+
+Completed and inspected: 3.1–3.6. Independent reference and synthetic contexts each contain 200 rows, with 2,000 original-population test rows per seed. DGP is the prescribed two-feature sigmoid(2X1+X2). Data seeds 42–51, fixed model seed 42, explicit original V2 checkpoint, two estimators, four CPU threads. All six synthetic label-flip levels were run on shared synthetic base rows with nested masks. The seed-42 reference was loaded from Phase 2 after exact array checks; nine other references and 60 synthetic contexts required 69 new inference wrappers. Neural parameters stayed fixed; preprocessing may depend on context.
+
+Before expansion the seed-42 output was inspected: clean synthetic expected-loss gap +0.00852 and reverse KL 0.03010; at 30% nominal flips the total loss gap +0.10791 decomposes into +0.00852 clean-sampling gap and +0.09939 additional corruption effect.
+
+Across ten seeds, expected log-loss gaps versus real reference were -0.00372, +0.00318, +0.02022, +0.06725, +0.13853, +0.24597 at flip probabilities 0/0.05/0.10/0.20/0.30/0.50. Corresponding mean reverse KL values were 0.02803, 0.03569, 0.05725, 0.13829, 0.25301, 0.42917. Full sample SDs and ranges are in summary.csv. Means are descriptive; clean synthetic was better in only 4/10 runs despite its slightly negative mean gap, so this is not evidence of a superior generator.
+
+Reverse KL was nondecreasing through all six severity levels in 7/10 seeds; expected log loss in 6/10. At 5% flips, 4/10 runs improved expected loss versus their own clean synthetic context; at 10% flips, 1/10 did. No threshold, universal diagnostic reliability or significance claim is justified by this experiment alone. Large mean changes at high severity coexist with nonmonotone finite-context paths.
+
+All 90 seed/condition metric rows were recomputed from saved arrays. Class ordering, shape, normalisation, neural-state hashes, reconstructed nested flip masks, proper-score identities, KL calculations and signed-gap decompositions passed. Two figures were visually inspected. Version records were refreshed before inference and a full snapshot saved with the experiment; no package or checkpoint changed.
+
+Files: outputs/phase3_label_noise.py; outputs/phase3_label_noise_analysis.py; outputs/phase3-label-noise-2026-11-16/ contains per-seed context/test/prediction arrays, masks, scores and metadata plus combined per_seed_results.csv, summary.csv, findings.json, verification.json, REPORT.md and plots. The plots compare utility versus reverse KL and both against corruption severity. Work is published via the privacy-verifying repository sync procedure.
+
+Phase 3 is not yet fully complete: task 3.7 (second corruption mechanism) remains pending. Phase 4 metrics are available for this first mechanism to support interpretation; cross-mechanism conclusions remain open. Next: paired label permutation, retaining the completed controls and tests.

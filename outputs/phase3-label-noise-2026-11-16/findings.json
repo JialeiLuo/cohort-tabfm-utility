@@ -1,0 +1,12 @@
+{
+  "clean_synthetic_improves_expected_log_loss_runs": 4,
+  "reverse_KL_nondecreasing_over_all_levels_runs": 7,
+  "expected_log_loss_nondecreasing_over_all_levels_runs": 6,
+  "improvements_vs_clean_by_alpha": {
+    "0.05": 4,
+    "0.1": 1,
+    "0.2": 0,
+    "0.3": 0,
+    "0.5": 0
+  }
+}

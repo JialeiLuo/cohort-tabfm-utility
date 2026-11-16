@@ -1,0 +1,56 @@
+# Phase 3 — independent synthetic contexts and label noise
+
+## Completed
+
+- [x] 3.1 Independent 200-row clean synthetic base sampled from the known two-feature DGP.
+- [x] 3.2 Label-flip levels 0/0.05/0.10/0.20/0.30/0.50 executed.
+- [x] 3.3 Context sizes, original-population test set, checkpoint and model seed held fixed within each comparison.
+- [x] 3.4–3.5 All synthetic-context inference executed and complete probability arrays saved.
+- [x] 3.6 Repeated ten data seeds (42–51); seed 42 was inspected before expansion.
+- [ ] 3.7 A second corruption mechanism remains pending; Phase 3 as a whole is not yet complete.
+
+The existing Phase 2 reference data and probabilities were reused for seed 42, after exact data checks. Reference inference was newly performed only for seeds 43–51. There were 69 new fits: six candidate contexts × ten seeds plus nine new references. No earlier reference inference was repeated unnecessarily.
+
+## Design and meaning
+
+X1,X2 are independent standard Gaussian features and Y|X follows Bernoulli(sigmoid(2X1+X2)). Each seed has independent 200-row reference and clean synthetic contexts plus 2,000 independent test rows from the original population. The synthetic base is a controlled oracle-DGP sample, not output from a learned generator.
+All corruption levels share the synthetic base features and labels. A single independent uniform per row defines nested flips, with a label flipped when U<alpha. Nominal and actual flip fractions are both saved. This pairing separates changes due to corruption from a fresh synthetic-data draw at every level.
+Research environment and exact checkpoint are frozen as recorded in environment_snapshot.json and metadata.json. Every newly fitted wrapper used the same neural state hash, model seed 42, two estimators and four CPU threads. Context-dependent preprocessing may change; pretrained neural weights do not.
+
+## Results
+
+Mean ± sample SD across ten independent data seeds. SD describes variation across seeds, not a confidence interval. Positive loss gaps mean deterioration. Expected scores integrate Y under original truth at the common sampled test inputs.
+
+| Flip probability | Expected log loss | Gap vs real reference | Added gap vs clean synthetic | Reverse KL candidate→reference |
+|---|---:|---:|---:|---:|
+| 0.00 | 0.44430 ± 0.00968 | -0.00372 ± 0.01673 | 0.00000 ± 0.00000 | 0.02803 ± 0.01634 |
+| 0.05 | 0.45120 ± 0.01256 | 0.00318 ± 0.01672 | 0.00690 ± 0.01361 | 0.03569 ± 0.02306 |
+| 0.10 | 0.46824 ± 0.01626 | 0.02022 ± 0.01529 | 0.02394 ± 0.01777 | 0.05725 ± 0.03914 |
+| 0.20 | 0.51527 ± 0.02726 | 0.06725 ± 0.03376 | 0.07097 ± 0.03099 | 0.13829 ± 0.08629 |
+| 0.30 | 0.58656 ± 0.04137 | 0.13853 ± 0.04533 | 0.14226 ± 0.04741 | 0.25301 ± 0.13083 |
+| 0.50 | 0.69400 ± 0.00847 | 0.24597 ± 0.02011 | 0.24969 ± 0.01604 | 0.42917 ± 0.13544 |
+
+Real reference expected log loss: 0.44802 ± 0.01556. Oracle expected log loss: 0.43161 ± 0.00615. Constant-0.5 expected log loss: 0.69315 ± 0.00000.
+
+| Flip probability | Observed accuracy | Observed log loss | Expected binary Brier | Brier gap vs reference |
+|---|---:|---:|---:|---:|
+| 0.00 | 0.79125 ± 0.01076 | 0.44275 ± 0.01303 | 0.14417 ± 0.00338 | -0.00125 ± 0.00581 |
+| 0.05 | 0.78845 ± 0.01105 | 0.45091 ± 0.01667 | 0.14620 ± 0.00423 | 0.00078 ± 0.00551 |
+| 0.10 | 0.78390 ± 0.01186 | 0.46861 ± 0.01842 | 0.15148 ± 0.00580 | 0.00605 ± 0.00470 |
+| 0.20 | 0.77860 ± 0.01696 | 0.51569 ± 0.02835 | 0.16805 ± 0.01141 | 0.02262 ± 0.01351 |
+| 0.30 | 0.73760 ± 0.04163 | 0.58674 ± 0.04202 | 0.19897 ± 0.01927 | 0.05354 ± 0.02054 |
+| 0.50 | 0.48905 ± 0.05671 | 0.69445 ± 0.00924 | 0.25042 ± 0.00421 | 0.10500 ± 0.00810 |
+
+{
+  "clean_synthetic_improves_expected_log_loss_runs": 4,
+  "reverse_KL_nondecreasing_over_all_levels_runs": 7,
+  "expected_log_loss_nondecreasing_over_all_levels_runs": 6,
+  "improvements_vs_clean_by_alpha": {
+    "0.05": 4,
+    "0.1": 1,
+    "0.2": 0,
+    "0.3": 0,
+    "0.5": 0
+  }
+}
+All saved-array verification checks passed.

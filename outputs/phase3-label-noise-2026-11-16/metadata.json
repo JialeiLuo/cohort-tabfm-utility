@@ -1,0 +1,36 @@
+{
+  "phase": 3,
+  "n_context": 200,
+  "n_test": 2000,
+  "n_features": 2,
+  "dgp": "X1,X2 iid N(0,1); Y|X ~ Bernoulli(sigmoid(2X1+X2))",
+  "alphas": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "planned_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "model_seed": 42,
+  "rng": "SeedSequence(seed).spawn(3): child 0 reference; child 1 test; child 2 synthetic. Sample X then Y; synthetic child then samples one uniform per row for nested flips.",
+  "model": "TabPFN V2; CPU; 2 estimators; 4 threads; fit_preprocessors",
+  "checkpoint_sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49",
+  "parameter_sha256": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+  "design": "Reference and synthetic base are independent equal-sized DGP draws. Within each seed, all severities use the same synthetic X/base labels and independent-across-row shared flip uniforms. Every predictor is evaluated on the same original-population test X/Y. Fixed pretrained weights and ensemble seed.",
+  "conventions": "Natural logs, scalar binary Brier. KL is over labels then averaged over original-population test X. Numerical floor 1e-12 and renormalisation. Expected scores integrate Y analytically at each test X. Positive loss gap means worse; positive accuracy gap means better.",
+  "utility_decomposition": "candidate loss - reference loss = (clean synthetic loss - reference loss) + (candidate loss - clean synthetic loss). Both signed and absolute reference gaps are saved.",
+  "limitations": "Controlled oracle-DGP synthetic data, not a fitted synthetic generator. One DGP and one fixed probe; ten data seeds are descriptive, not a universal reliability or significance claim. Second corruption mechanism remains pending."
+}

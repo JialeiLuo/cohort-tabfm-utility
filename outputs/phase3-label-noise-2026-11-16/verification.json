@@ -1,0 +1,10 @@
+{
+  "verified_seed_conditions": 90,
+  "expected_seed_conditions": 90,
+  "seed_count": 10,
+  "synthetic_levels_per_seed": 6,
+  "all_metrics_recomputed_from_saved_arrays": true,
+  "proper_scores_KL_and_signed_gap_identities_checked": true,
+  "nested_masks_reconstructed": true,
+  "seed42_reference_reused": true
+}

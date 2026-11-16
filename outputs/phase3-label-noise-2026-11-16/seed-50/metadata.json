@@ -1,0 +1,28 @@
+{
+  "seed": 50,
+  "reference_reused_from_phase2": false,
+  "n_context": 200,
+  "n_test": 2000,
+  "alphas": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "test_x_sha256": "1fe1866332f40a86105001e25b22de87db785ef670b51cac396497dadcc86122",
+  "parameter_sha256": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+  "checks": {
+    "seed42_saved_data_matched": null,
+    "all_model_parameters_fixed": true,
+    "classes_0_1": true,
+    "prediction_shapes_valid": true,
+    "finite_normalised_probabilities": true,
+    "nested_flips": true,
+    "zero_noise_labels_unchanged": true,
+    "synthetic_features_independent_of_reference": true,
+    "test_labels_never_used_for_prediction": true,
+    "score_regret_and_gap_decomposition_identities": true
+  }
+}
