@@ -151,3 +151,7 @@ User reported feeling lost about the experimental design and plots. Paused new e
 ## Comparative-diagnostic pipeline amendment — 16 November 2026
 
 Added the user's clarified diagnostic-comparison focus and a detailed methodological Q&A. Prioritised saved-prediction metric comparison; planned a paired X1 control and uncertainty/calibration design. Explained why toy perturbations are mechanism tests rather than literal application simulations. No new inference or scientific measurements ran. See the dated amendment in RESEARCH_PIPELINE.md and docs/DESIGN_AND_DIAGNOSTIC_QUESTIONS.md.
+
+## Brief/audit/pipeline-review milestone — 16 November 2026
+
+Verified the original brief rather than inferring its requirements from the earlier plan. Consolidated the canonical pipeline with an explicit Stage C user-review gate; archived previous plan; audited the 80-node quadrature and saved seed-42 permutation map. Identified fixed-reference repeated-synthetic sampling as a separate planned dimension. No new prediction/perturbation experiment or diagnostic-comparison computation ran.

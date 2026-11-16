@@ -1,6 +1,6 @@
 # Research progress
 
-Updated: 16 November 2026. Current milestone: Phase 3 second mechanism executed, recomputed and visually inspected. Previous detailed entries are preserved in [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md).
+Updated: 16 November 2026. **Current position: Stage C of the refined pipeline, awaiting user review before further analysis or experiments.** The completed Phase 3 exploratory outputs remain available. Previous detailed entries are preserved in [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md).
 
 ## Pipeline checklist
 
@@ -53,7 +53,7 @@ User preference: one push per substantial verified research milestone or coheren
 
 ## Next bounded milestone
 
-Following the user's clarified focus, next declare targets/conventions and compare nonredundant predictive diagnostics on ALREADY SAVED two-mechanism predictions. Include both KL directions, JS, Brier-induced discrepancy, TV and normalized Hellinger; verify that binary unit-cost W1 duplicates TV rather than counting it as new evidence. Keep signed log/Brier risk gaps and absolute gaps distinct. Inspect reference error, tails and within-seed ranking differences. No new model fits are needed for this milestone. A paired X1-versus-X2 reassignment control, repeated clean/permutation draws, threshold calibration and later application bridge are planned after interpretation; see the dated pipeline amendment.
+Await the user's approval of the refined RESEARCH_PIPELINE.md. After approval, Stage D compares nonredundant diagnostics on existing saved predictions, without new TabPFN inference. Stages E/F then provide a small fixed-reference/repeated-synthetic validation, paired X1/X2 controls and at most one new failure type if justified. The prior detailed pipeline is archived in docs/PIPELINE_HISTORY_2026-11-16.md. Documentation and the requested repository update are permitted while research execution is paused.
 
 ## Understanding and presentation milestone — 16 November 2026
 
@@ -68,3 +68,11 @@ The revised plan prioritises comparison on saved predictions, declaring score/di
 The X1-only benchmark integrates the ORIGINAL logistic conditional over a random X2; it does not set X2 to zero and is not the full-information oracle or clean finite-context forecast. An illustrative Bernoulli calculation was checked (p=0.8,f=0.6,g=0.8: positive candidate/reference KL 0.09152, negative expected log-loss gap -0.09152). This is a mathematical illustration, not a new experimental result.
 
 No new TabPFN inference, multi-diagnostic calculation, X1 reassignment or threshold experiment was executed. New methodological tasks A–E are marked planned, not completed. Current data and historical metadata are unchanged. Next: ensure conceptual understanding, then one substantial saved-prediction diagnostic-comparison milestone.
+
+## Brief verification and refined-pipeline review — 16 November 2026
+
+Read all five pages of the original project brief and visually inspected pages 3-4. The brief explicitly allows different diagnostics, failure mechanisms and downstream-utility investigations; it does not mandate log/Brier utility or the pilot's numerical design. Added docs/BRIEF_AND_IMPLEMENTATION_AUDIT.md and consolidated the current pipeline into a reviewable A-H sequence. Preserved the full previous supplied pipeline/amendment in docs/PIPELINE_HISTORY_2026-11-16.md. Current stage is C: user review, before Stage D calculations or new model runs.
+
+Verified the exact green-line method: 80-node Gauss-Hermite quadrature over X2, compared with 40 nodes, followed by finite original-test averaging and ten-seed summarisation. Maximum 40/80 probability difference on the saved 20,000 inputs was 2.220446049250313e-15; this is a numerical consistency check, not a uniform exact-integration bound. Exported the existing seed-42 beta=0.25 permutation map as docs/audits/seed42-beta025-permutation.csv. No new shuffle or TabPFN inference was performed.
+
+Added an important planned design refinement: distinguish repeated Dprime conditional on fixed D (emphasised in the brief) from our current pilot's ten-seed variation in D, Dprime, queries and corruption. The diagnostic-comparison stage, fixed-reference replication and X1-shuffle control remain planned, not completed. No universal significance or practical acceptance cutoff is presumed; effect size, uncertainty and practical tolerance must remain separate.
