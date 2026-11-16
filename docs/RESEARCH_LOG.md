@@ -155,3 +155,7 @@ Added the user's clarified diagnostic-comparison focus and a detailed methodolog
 ## Brief/audit/pipeline-review milestone — 16 November 2026
 
 Verified the original brief rather than inferring its requirements from the earlier plan. Consolidated the canonical pipeline with an explicit Stage C user-review gate; archived previous plan; audited the 80-node quadrature and saved seed-42 permutation map. Identified fixed-reference repeated-synthetic sampling as a separate planned dimension. No new prediction/perturbation experiment or diagnostic-comparison computation ran.
+
+## Metric-centred individual pipeline revision — 16 November 2026
+
+User confirmed a comparative-diagnostics focus. Refined the canonical plan, archived the previous version, aligned README/current progress/agent instructions and preserved the execution-review gate. Proposed next computation is a saved-prediction diagnostic comparison; no experiments or calculations were run. This planning milestone changes only the user's own project, not the shared cohort repository.

@@ -1,108 +1,139 @@
-# Cohort Project - Current Research Pipeline
+# Research Pipeline - Comparing Predictive Diagnostics
 
-Revised 16 November 2026 after checking the original five-page project brief and the executed code. This is the current plan. The previous supplied pipeline and its amendment are preserved in docs/PIPELINE_HISTORY_2026-11-16.md and Git history.
+Revised 16 November 2026. This is the canonical current plan. The previous plan is retained in docs/archive/pipeline_2026-11-16_before_metric_focus.md; older supplied instructions remain in docs/PIPELINE_HISTORY_2026-11-16.md and Git history. Completed data and result records are unchanged.
 
-**Current position: Stage C, methodological review. Stages A/B are completed exploratory work. Stage D is proposed next, but no further diagnostic calculation, data generation or model inference should start until the user approves this plan.** Documentation checks and the requested private-repository update are allowed during this pause.
+**Current position: C, review of the metric-comparison protocol. The user has requested this planning refinement, not execution. Wait for approval or a request to continue before Stage D computations or new inference.**
 
-## Aim and scope
+## 1. Individual research focus
 
-Investigate which predictive-distribution diagnostics are informative about changes in specified downstream predictive risks when reference and candidate datasets are supplied to a fixed TabFM. Reverse KL is central to the cohort question but is not assumed superior. TabPFN is the current fixed probe, not the object of an accuracy leaderboard.
+**When do different predictive diagnostics agree or disagree about replacing a reference dataset by synthetic data, and which differences are informative about downstream predictive risk?**
 
-The brief (pp. 3-4) explicitly invites comparison of reverse/forward KL, Jensen-Shannon, Brier and other diagnostics; different failure mechanisms; context-size/probe dependence; and connections to downstream utility. It describes these as examples, not prescribed subprojects. It does NOT mandate a particular loss, a 2:1 logistic DGP, our sample sizes, permutations, the green benchmark, or significance/acceptance cutoffs. Prefer small informative experiments; large model training is not required.
+The contribution should explain diagnostic behaviour, not simply implement a list of metrics or establish that strong corruption worsens forecasts. TabPFN is one fixed predictive probe. Raw TabPFN accuracy, a large implementation framework and the number of runs are not the primary research endpoints.
 
-## Position and proposed milestones
+The cohort brief explicitly permits alternative diagnostics, controlled failure types and downstream-utility investigations. A focused methodological comparison is consistent with it. The proposed boundary is a classification-focused study of diagnostic-dependent assessments, their relationship with known-truth proper risks and the role of reference error. Do not claim exclusive ownership or novelty merely because another study uses a different title: several diagnostics and reference-error observations already exist in cohort work. Coordinate the question/claim boundary before presenting a unique contribution. No shared repository is modified by this plan.
 
-| Stage | Purpose and deliverable | Status |
+## 2. Scope and completion standard
+
+Initial scope: one known binary DGP, existing label-noise/X2-shuffle forecasts, one fixed TabPFN and six nonredundant diagnostic forms. Seek one or two understandable, replicated patterns and a mathematical explanation. A useful result can be a conditional distinction or explained agreement; do not force metrics to disagree or announce a universal winner.
+
+A substantial contribution would contain: precise targets/conventions; a reproducible diagnostic comparison; a concrete phenomenon with appropriate replication; and an explanation, proposition or counterexample with explicit assumptions. Merely computing more named columns is insufficient. A full classification-versus-regression/TSTR benchmark, broad generator suite or many TabFMs is outside the initial scope.
+
+## 3. Map and current position
+
+| Stage | Deliverable | Status |
 |---|---|---|
-| A | Understand TabPFN context/query predictions, inspect probabilities and vary context size | Completed: installation and two-feature 20/50/100 context demonstration |
-| B | Establish known-truth baseline and initial failure-mechanism outputs | Completed: 200-row contexts, 2,000 test rows, ten seeds; label flips and X2 reassignment |
-| C | Review design, utility targets, meaning of perturbations and plots | **HERE: awaiting user review/approval; no new experiment** |
-| D | Compare nonredundant diagnostics on already saved forecasts | Proposed immediate next milestone; no new TabPFN inference |
-| E | Validate one selected pattern with reference-held-fixed repetition and paired X1/X2 controls | Planned; determine a small design after D |
-| F | Add one distinct failure mode or bounded DGP/probe sensitivity test if justified | Optional, not a broad sweep |
-| G | Explain one supported phenomenon mathematically | Planned; theory follows observations and declared targets |
-| H | Write the individual contribution, limitations and optional application bridge for the cohort | Planned; real generator validation is optional and claim-dependent |
+| A. Learn the probe | Context/query explanation, probability inspection, context-size demonstration | Completed |
+| B. Build an exploratory testbed | Known truth, matched contexts, two corruption mechanisms, saved forecasts | Completed |
+| C. Define the comparison | Review question, diagnostics, risk targets, conventions and scope | **HERE: plan refined; awaiting approval to execute** |
+| D. Diagnostic comparison on saved predictions | Metric definitions, paired comparisons, plots and candidate phenomena | Proposed immediate next milestone; no new TabPFN inference |
+| E. Focused replication and design controls | Confirm one selected phenomenon with separated randomness/reference effects | Planned, after D |
+| F. Mathematical explanation | Explain the phenomenon and identify its assumptions/limits | Planned, tied to D/E observations |
+| G. One justified scope check | Add a distinct failure, DGP/probe or outcome geometry only if needed | Optional, not a broad sweep |
+| H. Individual contribution/write-up | Defensible findings, reproducibility, limitations and cohort integration | Planned |
 
-## A/B - What already exists and what it means
+## 4. Completed inputs - do not redo
 
-- [x] Fixed research environment/checkpoint documented in ENVIRONMENT.md and each experiment's metadata.
-- [x] DGP X1,X2 iid N(0,1); Y|X ~ Bernoulli(sigma(2X1+X2)). The coefficients provide a transparent strong/weak-feature asymmetry, not an optimised or unique design.
-- [x] Phase 2 reference baseline of 200 rows and 2,000 independent original-population test rows, with truth and both prediction columns saved.
-- [x] Independent clean synthetic base contexts of size 200. Ten data seeds (42-51), common reference/test inputs within seed, fixed pretrained model/ensemble settings.
-- [x] Six label-flip levels and six X2-reassignment selection fractions, complete contexts, masks/mappings, predictions and metrics saved.
-- [x] Initial both-direction KL, JS, squared probability differences, log/Brier scores and signed/absolute risk gaps. These existing quantities should be reused, not needlessly recomputed as new inference.
-- [x] Implementation checks and saved-array recomputation, plus inspected plots. These establish execution/bookkeeping consistency, not significance or generality.
+- [x] Two-feature DGP: X1,X2 iid N(0,1), Y|X ~ Bernoulli(sigma(2X1+X2)). This is a transparent strong/weak-feature starting design, not an optimal or realistic universal law.
+- [x] 200-row reference and independent 200-row clean synthetic contexts, 2,000 independent original-population test rows per data seed.
+- [x] Ten data seeds 42-51, fixed model seed 42, explicit V2 checkpoint, TabPFN package 6.4.1, two estimators and four CPU threads. Versions and checkpoint hashes are recorded.
+- [x] Label flipping at 0/0.05/0.10/0.20/0.30/0.50.
+- [x] X2 reassignment at selected-row fractions 0/0.10/0.25/0.50/0.75/1, preserving labels and all individual feature value collections. Selected sets are nested but assignments are redrawn.
+- [x] Full context/query/truth/probability arrays and actual corruption masks/maps saved. Zero-corruption synthetic and reference controls are distinct.
+- [x] Existing both-direction KL, JS, squared probability difference, proper scores and signed/absolute loss gaps. Inventory and reuse them before adding calculations.
+- [x] Implementation checks, saved-array recomputation and inspected plots. These establish execution consistency, not scientific significance or generality.
 
-Current data are controlled simulator outputs, not learned-generator or real-data validation. Each current seed has one reference, one clean synthetic base and one intervention draw per severity. Across-seed summaries mix variation in reference, candidate, test inputs and corruption. They are not a precise estimate of synthetic-generator variability conditional on one fixed reference.
+The testbed is controlled oracle-DGP synthesis, not a trained synthetic generator or real-world application validation. Current outer seeds change reference, synthetic base, test inputs and corruption together. Conditional synthetic-sampling variation with one fixed reference remains a separate planned validation dimension.
 
-## C - Review choices before continuing
+## 5. C - Declare diagnostics and evaluation targets
 
-- [x] Check the original brief directly; document requirements versus our choices in docs/BRIEF_AND_IMPLEMENTATION_AUDIT.md.
-- [x] Explain the green benchmark's numerical quadrature, finite test averaging and the exact saved permutation construction.
-- [x] Record additional possible failure modes without promising to run every one.
-- [ ] User approves or adjusts this refined sequence.
-- [ ] Agree the immediate evaluation targets: proposed primary expected log-loss risk and scalar binary Brier risk under original P_(X,Y), with observed-label versions and accuracy as supplementary outputs.
+At each input x, let P_x=p(.|x) be truth, F_x=q_D(.|x) the reference forecast and G_x=q_Dprime(.|x) the candidate. For binary outcomes use f=F_x(1), g=G_x(1). Each discrepancy compares aligned outcome distributions at the SAME input before averaging over original test-input law P_X.
 
-Other targets are allowed. An application-specific decision utility requires a declared action/cost model. If use U=-R, explicitly reverse the sign relative to our positive-is-worse loss gap. The current recommendation is to retain both proper-loss targets while comparing diagnostics, not silently choose a new utility after seeing which metric wins.
-
-## D - Saved-prediction diagnostic comparison (next after approval)
-
-- [ ] D1. Fix notation: true conditional p(.|x), reference F_x, candidate G_x, original-input weighting P_X. Distinguish signed risk gap Delta=R(G)-R(F), its magnitude |Delta|, and each predictor's regret relative to truth.
-- [ ] D2. Inventory existing reverse/forward KL, JS and Brier-induced discrepancies; calculate TV and normalized Hellinger from the saved forecast arrays. Declare H versus H squared and JS versus its square root, natural logs, clipping, and scalar/vector Brier factors.
-- [ ] D3. Verify known redundancies: binary unit-cost W1=TV; vector squared discrepancy=2 scalar binary Brier discrepancy. Report these identities rather than calling them independent diagnostic successes.
-- [ ] D4. For each nonredundant diagnostic, plot against signed and absolute log/Brier risk gaps and examine reference error, subgroup/tail effects and within-seed ranking disagreements. Do not judge all diagnostics by one pooled correlation driven by severity.
-- [ ] D5. Inspect one or two concrete empirical patterns and state what evidence would support or refute each. Mark selection on existing data as exploratory.
-
-Deliverable: one interpretable comparison report/figure set, precise metric definitions and a small proposed validation design. No new TabPFN fitting is needed for D.
-
-## E - Focused validation and controls
-
-- [ ] E1. Keep a reference D and original evaluation inputs fixed while repeatedly sampling independent clean synthetic bases Dprime; optionally corrupt each base repeatedly. This addresses the brief's expectation over Dprime when only one real/reference D is available.
-- [ ] E2. Distinguish conditional-on-D variation from variation across several references. Start with a small fixed-reference replication; expand outer references only if the question needs it. Do not select a large replication budget before the question is narrowed.
-- [ ] E3. Reassign X1 using the same saved selected rows/permutation maps as X2, with the same contexts/tests/model. Compare stronger-feature and weaker-feature information loss while reusing controls.
-- [ ] E4. Use the appropriate population-information benchmarks: E_Z sigma(2x1+Z) for retained X1, and E_Z sigma(2Z+x2) for retained X2. Do not confuse these with sigma evaluated at zero, full truth or a fitted TabPFN predictor.
-- [ ] E5. Repeat selected permutation draws before attributing nonmonotone paths solely to diagnostics. Keep selected exploratory cases separate from fresh confirming data.
-
-Deliverable: replicated evidence about the selected diagnostic phenomenon, with sampling sources separated. No E task is completed merely by planning it.
-
-## F - Additional failure types, only if informative
-
-Choose at most one initially; justify how it distinguishes a hypothesis not already addressed.
-
-| Failure/contrast | Controlled construction | Main issue to examine |
+| Diagnostic | Primary convention | Interpretation/necessary check |
 |---|---|---|
-| Missing input region/subgroup | Remove candidate context coverage in a region, preserving total context size; original test distribution unchanged | Overall averages can hide local predictive loss; report subgroup and overall risk |
-| Missing conditional outcome mode or rare class | Undersample selected outcomes at fixed relevant inputs | Probability-tail/support sensitivity of the diagnostics |
-| Broken nonlinear interaction | Preserve selected marginals but alter an interaction in an extended known DGP | Whether predictive dependencies invisible to simple marginals are detected |
-| Covariate shift only | Change candidate P_X but retain P(Y|X) | Joint change need not be a predictive failure for an ideal conditional model; finite coverage matters |
-| Spurious correlation | Introduce a nuisance/proxy relationship in candidate data absent in original evaluation data | Probe reliance and environment dependence |
-| Measurement/coarsening error | Add feature noise, rounding, clipping or systematic distortion under a declared mechanism | Loss of feature information and changes in predictive relationships |
-| Duplication/concentrated support | Repeat a small set of candidate rows while keeping nominal row count | Effective information versus nominal sample size |
-| Negative control | Perturb a truly outcome-irrelevant added feature | Whether diagnostic changes reflect finite-probe sensitivity rather than lost task information |
+| Candidate-to-reference KL | E_X KL(G_x to F_x) | Candidate-weighted discrepancy; project reverse-KL direction |
+| Reference-to-candidate KL | E_X KL(F_x to G_x) | Reference-weighted discrepancy; project forward-KL direction |
+| Jensen-Shannon | E_X JS(F_x,G_x), divergence, natural logs | Symmetric bounded discrepancy, not square-root distance |
+| Brier-induced discrepancy | E_X (g-f)^2, scalar binary convention | Reference-induced regret, not observed-outcome Brier or signed truth-risk gap |
+| Total variation | E_X abs(g-f) | Absolute probability discrepancy |
+| Normalized Hellinger | E_X sqrt(1-sum_y sqrt(F_x(y)G_x(y))) | Primary form is distance; squared form is a labelled secondary representation |
+| Wasserstein-1 | Outcome support {0,1}, ground cost 1 | Exactly TV here; verify identity but do not count as independent evidence |
 
-Missing a region in the current unimodal Gaussian is not literally deleting a distributional mode; a mode-deletion study needs a suitable mixture/conditional distribution. Covariate shift, class imbalance or irrelevant changes are not automatically failures of predictive utility. Use declared original-task risk, not the corruption label, to decide.
+Vector squared probability distance is twice scalar binary Brier discrepancy. JS versus sqrt(JS), H versus H squared, and averaging before/after transformations are not interchangeable. Some pointwise monotone transformations can produce different rankings after averaging; exact constant factors and binary W1=TV cannot.
 
-Coefficient swaps/symmetric coefficients, one simple conventional probe, another TabFM or a regression/ordered-target extension are later alternatives, not requirements to run every axis. Distinct Wasserstein geometry may be informative in an ordered/regression extension. Keep scope compatible with the brief's small-experiment/time constraints.
+Proposed primary evaluation targets (not requirements imposed by the brief): original-population expected log loss and scalar binary expected Brier risk. Evaluate them SEPARATELY, with observed-label versions and accuracy supplementary. An application-specific decision/cost utility is a later declared alternative, not a post-hoc way to favour one diagnostic.
 
-## Cross-cutting inference and magnitude rule
+For each loss retain three views:
 
-Every result must distinguish effect size, uncertainty and practical importance. There is no universal cutoff such as Delta>0.01 means significant or KL<0.01 means acceptable. This does not prevent valid statistical inference after a target and sampling design are specified.
+1. **Signed loss change:** Delta_l=R_l(G)-R_l(F), positive means deterioration, negative improvement.
+2. **Magnitude of loss change:** abs(Delta_l), an unsigned fidelity/utility-change target.
+3. **Absolute truth error:** R_l(G)-R_l(P), with reference truth error R_l(F)-R_l(P) recorded separately.
 
-- State the loss, original evaluation distribution, units, signed/absolute target and reference benchmark.
-- Report context/intervention variation separately from conditional test-input Monte Carlo error. Shared-seed conditions and ranking pairs are dependent.
-- Ten outer seeds give limited precision. Do not treat 2,000 test rows or 250 reused comparisons as independent dataset replications.
-- Statistical evidence for nonzero loss change is distinct from practical relevance. Lack of significance does not establish equivalence.
-- An application-grounded loss tolerance epsilon must be justified before confirmatory acceptance/detection claims. In a toy study, tolerance sweeps are exploratory unless independently justified.
-- Calibrate any proposed diagnostic threshold using appropriate repeated clean/identity controls, and validate prediction of unacceptable RISK change on separate draws. Do not assume imposed corruption is equivalent to utility failure.
-- Mathematical ranges and conservative inequalities are reference points, not significance/acceptability thresholds.
+A nonnegative discrepancy has no intrinsic sign of improvement. Imperfect monotone ranking of signed Delta is not automatically failure as an unsigned fidelity measure. Decide which target a claim addresses before judging performance. If U=-R denotes higher-is-better utility, its difference is -Delta.
 
-## G/H - Theory, scope and final communication
+Known identities are interpretation anchors, not empirical discoveries: if F=P, forward reference-to-candidate KL equals candidate log-loss regret, and scalar Brier discrepancy equals candidate Brier regret. A metric matching its own induced score under a perfect reference is not proof of universal superiority. For imperfect F, signed risk changes also depend on reference error.
 
-- [ ] Derive an explanation/bound/counterexample from a selected empirical phenomenon. Start from exact log-loss/Brier identities; do not equate candidate/reference reverse KL with truth regret.
-- [ ] State probability/support assumptions, reference error, input weighting and which risk the claim controls. Distinguish a ranking observation from a small-divergence guarantee.
-- [ ] Decide whether a realistic or learned-generator bridge is necessary for the intended claim. A controlled methodological contribution is within the brief; practical application claims need relevant validation.
-- [ ] Write the individual contribution and limitations, coordinate with the cohort, and retain reproducible code, version records and outputs. The cohort brief calls for a collaborative report/presentation; this is not a requirement to create a standalone full paper now.
+No universal significance/acceptance threshold is presumed. Retain natural logs, a declared numerical-floor policy and exact class/query alignment. Do not silently mix historical clipped versus raw arrays; preserve original results and label any alternative numerical convention.
 
-## Repository cadence and approval boundary
+- [x] Definitions, scope and proposed targets written in this plan.
+- [ ] User approves/adjusts the comparison before computation.
 
-Push one substantial verified experiment/analysis milestone or coherent explanation/planning batch, with code/results/versions/progress together, and notify the user after every push. Preserve old results and model settings. Current status is REVIEW ONLY: wait for the user to approve this plan before Stage D calculations or new model runs. Do not launch the rest of the pipeline automatically.
+## 6. D - First substantial milestone: saved-prediction comparison
+
+- [ ] D1. Inventory the two completed experiments and verify array/class/query alignment and existing score conventions. Reuse baseline probabilities and already valid metrics; no neural inference or new contexts.
+- [ ] D2. Add missing TV/Hellinger and verify all primary diagnostic formulas. Check identity controls, binary W1=TV and scalar/vector Brier factors; store both per-query values and query means with explicit conventions.
+- [ ] D3. Build an assessment matrix: each nonredundant diagnostic against signed and absolute log/Brier gaps, plus candidate/reference truth regrets. Keep targets separate; no composite score chosen after results.
+- [ ] D4. Plot paired seed-level relationships and metric rankings. Stratify by mechanism/severity and inspect within-seed cases; do not rely on one pooled correlation dominated by the severity ladder.
+- [ ] D5. Examine where differences arise: many small versus a few large errors, probability tails/support, input regions, reference accuracy and candidate improvements. Average input weighting is fixed and explicitly stated.
+- [ ] D6. Select at most two candidate phenomena. Agreement is also a valid observation; if all metrics behave alike, explain algebraic/experimental reasons and identify a useful distinguishing test rather than manufacturing a reversal.
+
+Deliverables: one metric-definition table, one nonredundant comparison report/figure set, a few interpretable examples and a proposed fixed validation protocol. Any inspected pattern is exploratory on the current data. No calibrated diagnostic ranking or threshold is claimed from this step alone.
+
+## 7. E - Focused replication and controls
+
+Choose the smallest design that could support or refute the selected D phenomenon. Specify the replication budget and stopping rule before new runs; do not stop when significance appears.
+
+- [ ] E1. Repeat synthetic bases conditional on fixed reference D and original evaluation inputs. This separates the brief's expectation over Dprime from variation across references. Add outer-reference repetitions separately if required by the question.
+- [ ] E2. Repeat selected corruption/permutation draws rather than attributing every severity wiggle to a diagnostic. Reuse unmodified reference and clean controls wherever the design permits.
+- [ ] E3. Add the paired stronger/weaker-feature control when relevant: reassign X1 with the same selected rows/maps as X2, same datasets/tests/probe. Use retained-X1 and retained-X2 population benchmarks, integrating the original rule rather than setting a feature to zero.
+- [ ] E4. Evaluate selected statements on fresh draws, separating exploratory case selection from confirmation. Analyse at the paired seed/reference/intervention level appropriate to the claim.
+
+Deliverable: a replicated, narrowly worded observation and its uncertainty/limitations. X1 reassignment and nested reference-held-fixed repeats are planned controls, not completed experiments.
+
+## 8. F - Mathematical explanation guided by observations
+
+- [ ] Derive or construct an explanation for a selected empirical pattern: reference error, tail weighting, aggregation, support or outcome geometry.
+- [ ] Use exact identities as anchors: Delta_log=E_X KL(P_x to G_x)-E_X KL(P_x to F_x); Delta_B=E[(g-p)^2-(f-p)^2]. These are not generally E_X KL(G_x to F_x).
+- [ ] State assumptions: probability floors/support bounds, original-input weighting, reference quality, boundedness of loss, context sampling and fixed-probe dependence.
+- [ ] Distinguish ranking, detection of unacceptable deterioration and a bound controlling magnitude of risk change. A rank inversion is not automatically a counterexample to every small-discrepancy guarantee.
+- [ ] Compare the explanation with E outcomes and report exceptions. Proof assumptions and limitations must be understandable enough for the user to defend.
+
+Deliverable: one explanation, proposition, bound or counterexample with a targeted empirical illustration. A complete general theory of all metrics is not required.
+
+## 9. G - One extension only if the question needs it
+
+Options include missing input-region coverage, rare-outcome/conditional-mode loss, broken nonlinear interactions, spurious correlations, feature measurement/coarsening errors, duplication, or a covariate-shift/irrelevant-feature negative control. Not every distributional change is a predictive failure. Missing a Gaussian region is not literally deleting a distributional mode.
+
+Choose at most one initially and explain what hypothesis it distinguishes. Coefficient swaps or a symmetric DGP can check the arbitrary 2:1 asymmetry; one simple conventional probe can test probe dependence. A regression/ordered-target experiment may make Wasserstein geometry nonredundant but is not added merely to lengthen the metric list. Another TabFM or learned generator is optional and claim-dependent, not required before the primary comparison is understood.
+
+Deliverable: a bounded sensitivity/application check, or a documented reason not to expand.
+
+## 10. Cross-cutting magnitude and inference rules
+
+- Always distinguish effect size, statistical uncertainty and practical relevance. Mathematical ranges are not significance thresholds; there is no universal KL<0.01 or Delta>0.01 rule.
+- State the sampling target. Per-input paired resampling assesses conditional test-input Monte Carlo uncertainty for fixed contexts; seed/reference/intervention replication addresses newly sampled context behaviour. Expected-Y scoring reduces label noise but does not remove input/context uncertainty.
+- Shared-seed conditions and ranking pairs are dependent. Ten seeds, 2,000 queries and 250 overlapping pairs are not interchangeable replication counts.
+- Report effect sizes against oracle, uninformative/base-rate and independent-clean controls. A clean context is not automatically an acceptable-risk negative, nor is a corrupted context automatically an unacceptable utility failure.
+- Choose an application-grounded risk tolerance epsilon BEFORE confirmatory acceptance/detection claims. Toy tolerance sweeps remain exploratory unless justified independently. Lack of statistical significance is not equivalence.
+- Any metric threshold must be calibrated and validated on separate appropriate draws. Use clean/identity variability, but evaluate prediction of declared risk change, not just known corruption presence.
+- Confidence intervals for selected comparisons and multiple exploratory endpoints need explicit interpretation. Do not present pointwise intervals or unadjusted many-metric searches as a universal conclusion.
+
+## 11. H - Contribution and communication
+
+- [ ] Produce a clear individual question, metric conventions, controlled results, a supported distinction/agreement, explanation and limitations.
+- [ ] Tie the contribution to the cohort without duplicating a generic classification/regression or generator benchmark. Implementing a shared metric or rediscovering reference imperfection alone is not sufficient novelty.
+- [ ] Explain what is task/probe-specific and what follows mathematically. An application bridge is useful when claiming practical validity; the brief also allows a controlled methodological contribution.
+- [ ] Prepare an understandable presentation and coordinate the report contribution. The user should be able to explain each dataset, axis and claim before additional expansion.
+
+## 12. Execution and repository rule
+
+Current activity is planning/review only. This revision does not authorise Stage D execution or later model runs. Resume incrementally when the user approves or asks to continue. At each substantial milestone save code/results/interpretation, refresh relevant version records, update PROGRESS.md, push once to the PRIVATE repository, verify privacy and remote commit, and notify the user. Do not change the cohort's shared repository without explicit instructions.

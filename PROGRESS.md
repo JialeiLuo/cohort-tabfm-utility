@@ -1,6 +1,6 @@
 # Research progress
 
-Updated: 16 November 2026. **Current position: Stage C of the refined pipeline, awaiting user review before further analysis or experiments.** The completed Phase 3 exploratory outputs remain available. Previous detailed entries are preserved in [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md).
+Updated: 16 November 2026. **Current position: Stage C of the metric-comparison pipeline, awaiting approval before Stage D saved-prediction analysis.** The completed Phase 3 exploratory outputs remain available. Previous detailed entries are preserved in [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md).
 
 ## Pipeline checklist
 
@@ -53,7 +53,7 @@ User preference: one push per substantial verified research milestone or coheren
 
 ## Next bounded milestone
 
-Await the user's approval of the refined RESEARCH_PIPELINE.md. After approval, Stage D compares nonredundant diagnostics on existing saved predictions, without new TabPFN inference. Stages E/F then provide a small fixed-reference/repeated-synthetic validation, paired X1/X2 controls and at most one new failure type if justified. The prior detailed pipeline is archived in docs/PIPELINE_HISTORY_2026-11-16.md. Documentation and the requested repository update are permitted while research execution is paused.
+After user approval, execute Stage D of RESEARCH_PIPELINE.md: compare the nonredundant diagnostic set on saved forecasts from the two completed mechanisms. The main question is when diagnostics agree/disagree and which differences matter for separately declared signed/absolute log/Brier risk targets. Inventory existing results, add missing TV/Hellinger, verify binary W1=TV and Brier factors, inspect paired cases/reference error/tails, and select at most two phenomena. No new TabPFN inference is needed for this first comparison. Replication, paired X1 control, theory and any additional failure mode follow only when motivated by this analysis. The current request refines the plan; it does not start execution.
 
 ## Understanding and presentation milestone — 16 November 2026
 
@@ -76,3 +76,11 @@ Read all five pages of the original project brief and visually inspected pages 3
 Verified the exact green-line method: 80-node Gauss-Hermite quadrature over X2, compared with 40 nodes, followed by finite original-test averaging and ten-seed summarisation. Maximum 40/80 probability difference on the saved 20,000 inputs was 2.220446049250313e-15; this is a numerical consistency check, not a uniform exact-integration bound. Exported the existing seed-42 beta=0.25 permutation map as docs/audits/seed42-beta025-permutation.csv. No new shuffle or TabPFN inference was performed.
 
 Added an important planned design refinement: distinguish repeated Dprime conditional on fixed D (emphasised in the brief) from our current pilot's ten-seed variation in D, Dprime, queries and corruption. The diagnostic-comparison stage, fixed-reference replication and X1-shuffle control remain planned, not completed. No universal significance or practical acceptance cutoff is presumed; effect size, uncertainty and practical tolerance must remain separate.
+
+## Metric-comparison focus refined — 16 November 2026
+
+The user reaffirmed comparative predictive diagnostics as the individual focus and requested a refined pipeline. Rewrote the canonical plan around diagnostic-dependent assessments, known-truth risk links, fixed-probe/reference error and empirical-to-theoretical explanation. Kept all valid completed exploratory work; archived the immediately previous plan. Defined six nonredundant diagnostic forms, with binary W1=TV and scalar/vector Brier as identity controls, not independent evidence.
+
+Separated signed deterioration, magnitude of risk change and truth regret as distinct targets. A nonnegative forecast discrepancy need not encode the sign of improvement, so a signed ranking inversion is not automatically failure of an unsigned fidelity assessment. Exact proper-score identities under perfect reference are interpretation anchors, not discoveries or universal metric-superiority evidence.
+
+The proposed next milestone uses saved predictions only, followed by focused replication and optional paired X1/X2 control, one mathematical explanation and only justified scope expansion. Scope remains one binary DGP/probe initially, not a new classification-versus-regression or many-generator benchmark. Current status is user review; no diagnostics were recomputed and no model/data experiments ran. The shared cohort repository was not changed. Persistent private-repository substantial-milestone/push-notification rules remain in force.

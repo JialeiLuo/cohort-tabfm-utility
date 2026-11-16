@@ -1,6 +1,6 @@
 # Cohort Project — TabFM predictive utility
 
-Oxford EIT CDT cohort research: can a fixed Tabular Foundation Model assess synthetic-data predictive quality, and how does candidate/reference reverse KL relate to downstream utility?
+Oxford EIT CDT cohort research: when do different predictive diagnostics agree or disagree about synthetic-data predictive quality, and which differences matter for downstream risk? A fixed TabPFN supplies the forecasts; reverse KL is a central comparator, not an assumed winner.
 
 ## Start here
 
@@ -44,3 +44,5 @@ Updates are grouped into substantial milestones: completed experiment batch, ver
 The individual study now explicitly compares predictive diagnostics as indicators of specified downstream risks. The latest pipeline amendment defines metric conventions, redundancy checks, uncertainty/tolerance design and a planned X1/X2 paired control. These are planned extensions; existing results are unchanged.
 
 Research execution is currently paused for review of the refined pipeline. The earlier phase-based plan is preserved in docs/PIPELINE_HISTORY_2026-11-16.md; completed results are unchanged.
+
+The canonical pipeline now centres on metric-dependent assessments and mathematical explanation, beginning with a nonredundant comparison on saved forecasts. We remain at Stage C review, before Stage D execution. The prior plan is preserved in docs/archive/pipeline_2026-11-16_before_metric_focus.md.
