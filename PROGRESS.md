@@ -54,3 +54,7 @@ User preference: one push per substantial verified research milestone or coheren
 ## Next bounded milestone
 
 Use the completed two-mechanism data to inspect within-seed diagnostic/utility ranking inversions, separately for signed deterioration and absolute utility change. Identify the role of reference error and choose a small number of cases to repeat over independent permutation draws. Record selection as exploratory. Use those replications to decide the precise empirical finding worth explaining theoretically, before enlarging the benchmark or introducing another TabFM.
+
+## Understanding and presentation milestone — 16 November 2026
+
+The user asked to pause interpretation of further experiments and explain the design before presenting. Added docs/EXPERIMENT_WALKTHROUGH.md with invented-feature meanings, original versus synthetic distribution, actual dataset sizes, fixed TabPFN conditioning, both corruption mechanisms, probability/loss/KL definitions, panel-by-panel plot reading, defensible conclusions and a presentation introduction. The existing reports, plots and code were checked to ensure the explanation matches executed work. No new inference, dataset generation or scientific result was added. Understanding is not claimed as assessed; further empirical expansion should wait until the user is comfortable with this material.

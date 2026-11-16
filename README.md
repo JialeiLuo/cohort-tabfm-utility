@@ -4,6 +4,7 @@ Oxford EIT CDT cohort research: can a fixed Tabular Foundation Model assess synt
 
 ## Start here
 
+- [Experiment walkthrough: data, variables, design, scores and reading the plots](docs/EXPERIMENT_WALKTHROUGH.md)
 - [Current progress and next milestone](PROGRESS.md)
 - [Latest results: second corruption mechanism and first two-mechanism comparison](outputs/phase3-feature-shuffle-2026-11-16/REPORT.md)
 - [Experiment index](EXPERIMENTS.md)

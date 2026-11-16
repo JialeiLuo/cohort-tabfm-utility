@@ -143,3 +143,7 @@ Initial two-mechanism comparison retained ten shared clean controls only once, g
 Repository maintenance: rewrote README as a navigation page, created EXPERIMENTS.md and outputs/README.md indexes, archived the prior detailed log here, made PROGRESS.md a concise current checklist, and documented implementation checks in docs/IMPLEMENTATION_CHECKS.md. No working experiment scripts or previous result files were moved. Model environments/checkpoints were not changed. Persistent instructions now require a substantial verified milestone per push and notifying the user after each push.
 
 Next: inspect specific diagnostic/risk ranking inversions and repeat selected permutations to distinguish finite-reassignment randomness from persistent behaviour. Do not claim a universally reliable diagnostic or a small-divergence threshold from these results.
+
+## Explanation milestone — 16 November 2026
+
+User reported feeling lost about the experimental design and plots. Paused new experiments and wrote the comprehensive walkthrough in EXPERIMENT_WALKTHROUGH.md. Emphasised that X1/X2 are invented features, reference “real” data are also simulated, known truth is distinct from reference predictions, and the X1-only green line is not the full-information oracle. No new scientific inference was run.
