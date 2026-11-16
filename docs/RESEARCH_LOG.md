@@ -147,3 +147,7 @@ Next: inspect specific diagnostic/risk ranking inversions and repeat selected pe
 ## Explanation milestone — 16 November 2026
 
 User reported feeling lost about the experimental design and plots. Paused new experiments and wrote the comprehensive walkthrough in EXPERIMENT_WALKTHROUGH.md. Emphasised that X1/X2 are invented features, reference “real” data are also simulated, known truth is distinct from reference predictions, and the X1-only green line is not the full-information oracle. No new scientific inference was run.
+
+## Comparative-diagnostic pipeline amendment — 16 November 2026
+
+Added the user's clarified diagnostic-comparison focus and a detailed methodological Q&A. Prioritised saved-prediction metric comparison; planned a paired X1 control and uncertainty/calibration design. Explained why toy perturbations are mechanism tests rather than literal application simulations. No new inference or scientific measurements ran. See the dated amendment in RESEARCH_PIPELINE.md and docs/DESIGN_AND_DIAGNOSTIC_QUESTIONS.md.

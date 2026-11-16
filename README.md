@@ -4,6 +4,7 @@ Oxford EIT CDT cohort research: can a fixed Tabular Foundation Model assess synt
 
 ## Start here
 
+- [Design rationale, utility, thresholds, green-line benchmark and diagnostic-comparison questions](docs/DESIGN_AND_DIAGNOSTIC_QUESTIONS.md)
 - [Experiment walkthrough: data, variables, design, scores and reading the plots](docs/EXPERIMENT_WALKTHROUGH.md)
 - [Current progress and next milestone](PROGRESS.md)
 - [Latest results: second corruption mechanism and first two-mechanism comparison](outputs/phase3-feature-shuffle-2026-11-16/REPORT.md)
@@ -37,3 +38,5 @@ The research Python is work/tabpfn-py312/bin/python. On this laptop it links to 
 ## Private GitHub archive
 
 Updates are grouped into substantial milestones: completed experiment batch, verified outputs, interpretation and progress record, or a coherent maintenance batch. Each push is reported to the user and verified private and in sync. See [GITHUB_SYNC.md](GITHUB_SYNC.md). No background file watcher is implied.
+
+The individual study now explicitly compares predictive diagnostics as indicators of specified downstream risks. The latest pipeline amendment defines metric conventions, redundancy checks, uncertainty/tolerance design and a planned X1/X2 paired control. These are planned extensions; existing results are unchanged.

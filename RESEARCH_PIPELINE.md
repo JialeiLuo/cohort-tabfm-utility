@@ -1,5 +1,7 @@
 # Cohort Project — Research Pipeline and Instructions
 
+> Updated 16 November 2026: see the dated methodological amendment at the end for the clarified comparative-diagnostic focus and next actions. Completed experiment records remain unchanged.
+
 ## Project context
 
 I am working on the University of Oxford EIT CDT Fundamentals of AI cohort project (2026–27), investigating:
@@ -382,3 +384,54 @@ First inspect what has already been completed in this Work session.
 **Do not immediately run the entire pipeline.** Proceed incrementally, with interpretation and progress checks between phases.
 
 The purpose is to carry out a rigorous research investigation while ensuring that I understand the TabFM methodology, the experimental design, and the theoretical questions that emerge from the results.
+
+---
+
+# Methodological amendment — 16 November 2026
+
+This dated amendment reflects the user's clarified individual focus and takes precedence where the original next-step wording is narrower. The original supplied pipeline above remains preserved; completed results and historical metadata are not rewritten as if these additional tasks had already run.
+
+## Primary aim
+
+Compare predictive-distribution diagnostics as indicators of changes in specified downstream predictive risks, using TabPFN as a fixed probe. Raw TabPFN accuracy is a control/interpretation quantity, not the main benchmark objective. Seek empirical patterns that motivate mathematical explanations, not a universally best metric without a defined task. Controlled perturbations are mechanistic stress tests, not claimed models of typical patient-data accidents or real generator error frequencies.
+
+## A. Specify targets and notation before ranking diagnostics
+
+- [ ] A1. Use p(.|x) for original truth, F_x=q_D(.|x) for reference and G_x=q_Dprime(.|x) for candidate; f_x/g_x are their class-1 probabilities.
+- [ ] A2. Declare evaluation risk R_log and scalar binary R_B on the ORIGINAL P_(X,Y). Define signed LOSS gap Delta=R(G)-R(F), positive for deterioration, and absolute gap |Delta| separately. If using higher-is-better utility U=-R, reverse the sign explicitly. Decision/cost utility is optional and requires a declared application.
+- [ ] A3. Separate observed-label losses, known-truth conditional expected losses, truth regrets and forecast-to-forecast discrepancies. Every diagnostic compares outcome distributions at the same x then averages over original-population test inputs.
+- [ ] A4. Keep numerical conventions fixed: natural logs, probability clipping, scalar versus vector Brier factors, JS versus sqrt(JS), normalized H versus H squared, and order of averaging/transformation. Update documentation and schemas before new calculation outputs.
+
+## B. Compare diagnostics using completed predictions first
+
+- [ ] B1. Reuse stored arrays from both completed corruption mechanisms. Add or verify candidate-to-reference KL, reference-to-candidate KL, JS divergence, scalar binary Brier-induced squared difference, TV and normalized Hellinger with explicitly recorded squared/distance forms.
+- [ ] B2. Include binary unit-cost W1 only as a verified identity/control: W1=TV. Do not count it as independent evidence or apply transport to unmatched histograms of query probabilities. The vector squared difference equals twice the scalar binary Brier discrepancy. Meaningful distinct Wasserstein geometry is deferred to justified ordered/regression settings.
+- [ ] B3. For each nonredundant diagnostic, compare with signed log/Brier loss gaps, absolute gaps and absolute truth regrets, keeping these targets separate. Plot paired seed-level cases, not only aggregated severity means. No new TabPFN inference is required for B1–B3.
+- [ ] B4. Examine concentration/tails, reference-to-truth error, clean sampling variation and within-seed rank disagreements. A diagnostic that detects an imposed corruption need not correctly identify an unacceptable utility loss.
+- [ ] B5. Treat metric-family/comparison selection as exploratory on current data. Choose a focused finding and evaluate it on fresh held-out seeds/intervention draws before a robustness claim. Computational cost comparisons are secondary unless runtime is a declared objective.
+
+## C. Add controlled design checks after interpreting B
+
+- [ ] C1. Reassign X1 as well as X2, using the existing synthetic bases, test sets, selected rows and saved permutation maps for a paired stronger/weaker-feature comparison. Keep the checkpoint, preprocessing settings and model seed fixed; reuse reference and clean predictions.
+- [ ] C2. Compare with both information-restricted population benchmarks: E_Z sigma(2x1+Z) after X2 reassignment and E_Z sigma(2Z+x2) after X1 reassignment. These integrate the original DGP, do not set a feature to zero, and are distinct from both the full-information oracle and finite TabPFN forecasts.
+- [ ] C3. Repeat selected permutation draws and additional independent clean contexts before attributing nonmonotone paths solely to diagnostic behaviour. Selected sets may be nested while assignments are not.
+- [ ] C4. If findings depend strongly on the 2:1 coefficient design, use bounded sensitivity checks such as swapping coefficients or a symmetric rule. Add a simple conventional probe if investigating model dependence. These are later options, not permission to run a large sweep immediately.
+
+## D. Define magnitude and uncertainty instead of inventing cutoffs
+
+- [ ] D1. Report effect sizes relative to the oracle, an uninformative/base-rate forecast and clean-context variation. No universal KL/Delta threshold is presumed.
+- [ ] D2. Distinguish conditional test-input Monte Carlo error from context/intervention sampling variation. Use paired per-input differences for a fixed-context target; use paired seed/intervention-level resampling for repeated-dataset targets. Retain all within-seed conditions together. Ten seeds have limited inferential precision.
+- [ ] D3. Separate statistical evidence for a nonzero gap from a practically important change. Predeclare a defensible risk tolerance epsilon before confirmatory non-inferiority/equivalence/detection evaluation. For this toy problem, tolerance sweeps are exploratory unless application grounds justify a particular value.
+- [ ] D4. If diagnostic thresholds are proposed, calibrate normal variation using repeated clean/identity controls and assess prediction of Delta>epsilon on separate data. Do not label every corrupted dataset a utility failure or every clean dataset an acceptable-risk negative without examining its actual loss gap.
+- [ ] D5. Account for multiple diagnostics/severities and dependent pairs. Do not treat 250 paired comparisons sharing ten seeds as 250 independent repetitions. Document exploratory versus confirmatory stages.
+
+## E. Theory and application connection
+
+- [ ] E1. Use observed patterns to select a precise question. Starting identities: Delta_log=E_X KL(p||G)-E_X KL(p||F); Delta_B=E[(g-p)^2-(f-p)^2]. Neither generally equals E_X KL(G||F).
+- [ ] E2. Analyse the role of reference error, small-probability assumptions, averaging and rare/subgroup errors. Distinguish ranking observations from guarantees such as small discrepancy controlling a bounded risk gap.
+- [ ] E3. Include simple probability examples and known metric redundancies before claiming an empirical distinction is novel. If translating a bound into a diagnostic tolerance, state assumptions and conservatism.
+- [ ] E4. Plan one realistic or learned-generator/application bridge once the diagnostic mechanism is understood. Link perturbations to loss of predictive dependencies or label quality without claiming they reproduce typical real-world errors. Keep claims restricted to the specified probe/task until broader validation exists.
+
+## Immediate next action and execution boundary
+
+Review the clarification in docs/DESIGN_AND_DIAGNOSTIC_QUESTIONS.md. The next computational milestone is A/B: a declared, nonredundant multi-diagnostic comparison of ALREADY SAVED predictions. No new model fitting, X1-shuffle study, generator training, threshold-validation experiment or broad sweep has been executed as part of this amendment. C–E remain planned and should proceed incrementally with interpretation and progress updates.

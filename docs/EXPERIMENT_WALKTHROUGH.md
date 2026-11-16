@@ -213,3 +213,7 @@ If asked why this is not a real generator benchmark: explain that it is delibera
 If asked what implementation checks establish: explain that they verify the intended transformations, reused inputs, fixed weights, valid probabilities and correct score calculations. They do not select favourable seeds or establish the scientific hypothesis. See IMPLEMENTATION_CHECKS.md.
 
 The immediate priority is understanding this design and these plots. No additional inference is required to explain the completed results.
+
+## Follow-up methodological questions
+
+See [DESIGN_AND_DIAGNOSTIC_QUESTIONS.md](DESIGN_AND_DIAGNOSTIC_QUESTIONS.md) for why 2X1+X2 was chosen, the planned X1 control, notation/scoring/utility distinctions, significance versus practical thresholds, exact marginalisation behind the green line, and the revised comparative-diagnostics plan. No follow-up experiment is implied by writing that plan.

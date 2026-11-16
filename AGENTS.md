@@ -12,3 +12,4 @@
 - Notify the user after EVERY successful GitHub push, with the repository/commit link and a concise summary. Verify privacy and remote commit before reporting success.
 - Say “implementation checks passed” to mean execution/bookkeeping invariants. Explain exact checks when asked; do not imply they establish statistical significance, generality or support for the hypothesis.
 - README.md and EXPERIMENTS.md provide navigation; PROGRESS.md is the current checklist; docs/RESEARCH_LOG.md preserves detailed history. Keep these consistent at milestones.
+- Research emphasis: compare nonredundant predictive diagnostics against declared original-population risks, not just raw TabPFN accuracy. Follow the dated pipeline amendment. Reuse saved predictions first, distinguish signed/absolute gaps and scoring rules from discrepancies, and explicitly check binary W1=TV and scalar/vector Brier conventions. No universal significance or acceptability cutoff is assumed.
