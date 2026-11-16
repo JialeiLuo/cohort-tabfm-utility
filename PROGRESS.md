@@ -97,6 +97,8 @@ Milestone log — 16 November 2026: user requested continuation; completed only 
 
 ## Private GitHub archive instruction — 16 November 2026
 
-The user requested a private GitHub repository with updates after each work milestone. Git history, excludes, a privacy-verifying sync helper and persistent AGENTS.md instructions are configured. Repository https://github.com/JialeiLuo/cohort-tabfm-utility was created and verified private before the initial upload. The initial snapshot is being pushed and the remote main commit must match local HEAD before reporting success. Dependencies and downloaded model weights stay local; all research outputs and reproducibility records are included. See GITHUB_SYNC.md.
+The user requested a private GitHub repository with updates after each work milestone. Git history, excludes, a privacy-verifying sync helper and persistent AGENTS.md instructions are configured. Repository https://github.com/JialeiLuo/cohort-tabfm-utility was created and verified private before the initial upload. Initial upload succeeded: GitHub privacy was rechecked, remote main matched local commit c9f4976bb01910c6c1d3b7ae2ae2d7127ac01272, and the working tree was clean. Dependencies and downloaded model weights stay local; all research outputs and reproducibility records are included. See GITHUB_SYNC.md.
 
 GitHub publication milestone: repository [JialeiLuo/cohort-tabfm-utility](https://github.com/JialeiLuo/cohort-tabfm-utility); persistent instruction to update after each completed research milestone is in AGENTS.md. The setup includes code, notes, results/data, figures, pipeline, progress and the project brief. Environments, caches and downloaded weights are excluded and reproducibility versions/hashes are retained.
+
+Private archive verification: initial publication completed on 16 November 2026. All 68 initial research files plus repository configuration were uploaded. Subsequent work milestones must use the privacy-verifying sync procedure.
