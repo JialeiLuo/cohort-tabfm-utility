@@ -1,0 +1,24 @@
+Processed saved forecasts for seed 42; 11 unique candidates, no model fitting
+Processed saved forecasts for seed 43; 11 unique candidates, no model fitting
+Processed saved forecasts for seed 44; 11 unique candidates, no model fitting
+Processed saved forecasts for seed 45; 11 unique candidates, no model fitting
+Processed saved forecasts for seed 46; 11 unique candidates, no model fitting
+Processed saved forecasts for seed 47; 11 unique candidates, no model fitting
+Processed saved forecasts for seed 48; 11 unique candidates, no model fitting
+Processed saved forecasts for seed 49; 11 unique candidates, no model fitting
+Processed saved forecasts for seed 50; 11 unique candidates, no model fitting
+Processed saved forecasts for seed 51; 11 unique candidates, no model fitting
+## Descriptive rank summary
+
+Mean within-seed Spearman correlation (11 mixed candidates per seed). No formal metric-superiority comparison is implied.
+
+| Diagnostic | Signed log gap | Absolute log gap | Signed Brier gap | Absolute Brier gap |
+|---|---:|---:|---:|---:|
+| Reverse KL | 0.907 | 0.904 | 0.895 | 0.895 |
+| Forward KL | 0.898 | 0.898 | 0.881 | 0.885 |
+| JS | 0.915 | 0.910 | 0.902 | 0.902 |
+| Brier discrepancy | 0.904 | 0.906 | 0.894 | 0.911 |
+| TV (= W1) | 0.912 | 0.910 | 0.902 | 0.905 |
+| Hellinger | 0.905 | 0.914 | 0.892 | 0.903 |
+
+Wrote four PNG/SVG figure pairs; no new model fits.

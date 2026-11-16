@@ -1,0 +1,42 @@
+{
+  "figures": 4,
+  "formats": [
+    "PNG",
+    "SVG"
+  ],
+  "visually_inspected": true,
+  "exports": [
+    {
+      "file": "01_label_noise_response.png",
+      "sha256": "20e2faaa02d0db1fef243697e75127239509f71a094c5a973c2b6b3f64942ba8"
+    },
+    {
+      "file": "01_label_noise_response.svg",
+      "sha256": "cbab5005cedd5e951cf48c3b872fc32cbe6471f177f09db30f0ecbcddff70832"
+    },
+    {
+      "file": "02_feature_shuffle_response.png",
+      "sha256": "c5cb7a7c7144812050df12c58f3cfa332dd0faccc963e0e562631af954821ca3"
+    },
+    {
+      "file": "02_feature_shuffle_response.svg",
+      "sha256": "12077e83c4e5180849b9485b9d44cab474206136c745232b4aa00e5299ac8eb8"
+    },
+    {
+      "file": "03_diagnostics_vs_loss.png",
+      "sha256": "fc7357d712fb87b41519ce9b801d7059808804be2273b1231dfb1bc43732ab32"
+    },
+    {
+      "file": "03_diagnostics_vs_loss.svg",
+      "sha256": "b8b4ae83879e9e165e892a9e02b35fc9de27e3683a4d131aa149f7dbc71fe013"
+    },
+    {
+      "file": "04_ranking_comparison.png",
+      "sha256": "6e0b1e93be462ff60a227c751b3c68ffd4a467661b2e194f5b6fac9673710d05"
+    },
+    {
+      "file": "04_ranking_comparison.svg",
+      "sha256": "dd32fd3a4d516b30da8dad8e7ae96f8bd1ab9724371c33cc6d7548804dd2d16f"
+    }
+  ]
+}

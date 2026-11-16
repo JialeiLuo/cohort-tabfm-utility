@@ -15,6 +15,10 @@ All use Python 3.12.14, TabPFN package 6.4.1 with the explicit original V2 check
 
 Analysis scripts are alongside their inference scripts with an _analysis suffix. Seed-42 Phase 2 reference inference was reused in label-noise experiments; all Phase 3 reference and clean predictions were reused for X2 shuffling. Existing result folders are protected against accidental overwrite.
 
+## Presentation-first diagnostic comparison
+
+[Stage D report and figure pack](outputs/diagnostic-comparison-2026-11-16/README.md) reuses all completed two-mechanism probabilities: 110 unique seed/condition combinations, six nonredundant diagnostics plus redundant binary W1, original-truth risk gaps, four inspected PNG/SVG figure sets and descriptive within-seed rank summaries. Executed script: outputs/present_diagnostic_comparison.py. Zero new model fits. Mathematical explanation is deferred. --render-only redraws the figures from saved tables.
+
 ## Earlier exploratory work and installation check
 
 | Study | Difference from current design | Record |

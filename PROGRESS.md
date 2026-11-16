@@ -1,6 +1,6 @@
 # Research progress
 
-Updated: 16 November 2026. **Current position: Stage C of the metric-comparison pipeline, awaiting approval before Stage D saved-prediction analysis.** The completed Phase 3 exploratory outputs remain available. Previous detailed entries are preserved in [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md).
+Updated: 16 November 2026. **Current position: Stage D initial presentation-ready diagnostic comparison completed. Mathematical explanation is deferred at the user's request.** The completed Phase 3 exploratory outputs remain available. Previous detailed entries are preserved in [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md).
 
 ## Pipeline checklist
 
@@ -53,7 +53,7 @@ User preference: one push per substantial verified research milestone or coheren
 
 ## Next bounded milestone
 
-After user approval, execute Stage D of RESEARCH_PIPELINE.md: compare the nonredundant diagnostic set on saved forecasts from the two completed mechanisms. The main question is when diagnostics agree/disagree and which differences matter for separately declared signed/absolute log/Brier risk targets. Inventory existing results, add missing TV/Hellinger, verify binary W1=TV and Brier factors, inspect paired cases/reference error/tails, and select at most two phenomena. No new TabPFN inference is needed for this first comparison. Replication, paired X1 control, theory and any additional failure mode follow only when motivated by this analysis. The current request refines the plan; it does not start execution.
+Review and present the completed figure pack in outputs/diagnostic-comparison-2026-11-16/. The requested initial comparison is complete; mathematical explanation and additional model experiments remain deferred until the user asks. Do not automatically launch later replication or theory stages. Current outputs include four PNG/SVG figure pairs, captions/talk track, descriptive tables and complete pointwise calculations from existing forecasts.
 
 ## Understanding and presentation milestone — 16 November 2026
 
@@ -84,3 +84,13 @@ The user reaffirmed comparative predictive diagnostics as the individual focus a
 Separated signed deterioration, magnitude of risk change and truth regret as distinct targets. A nonnegative forecast discrepancy need not encode the sign of improvement, so a signed ranking inversion is not automatically failure of an unsigned fidelity assessment. Exact proper-score identities under perfect reference are interpretation anchors, not discoveries or universal metric-superiority evidence.
 
 The proposed next milestone uses saved predictions only, followed by focused replication and optional paired X1/X2 control, one mathematical explanation and only justified scope expansion. Scope remains one binary DGP/probe initially, not a new classification-versus-regression or many-generator benchmark. Current status is user review; no diagnostics were recomputed and no model/data experiments ran. The shared cohort repository was not changed. Persistent private-repository substantial-milestone/push-notification rules remain in force.
+
+## Presentation-ready diagnostic-comparison milestone - 16 November 2026
+
+User requested presentable figures comparing diagnostics and deferred mathematical explanation. Reused all saved forecasts without new neural inference. Compared reverse/forward KL, JS divergence, scalar Brier-induced discrepancy, TV, normalized Hellinger, and verified binary unit-cost W1=TV. Shared clean controls were counted once, giving 110 seed/condition points and 11 candidates within each of ten seeds. All metrics use explicitly recorded numerical conventions on aligned forecast arrays.
+
+Produced and visually inspected four figure sets, each PNG and SVG: label-noise responses; X2-shuffle responses; six diagnostic-versus-signed-log-loss panels; and within-seed risk-ranking/metric-ranking heatmaps. Added a plain-language report, presentation notes, full CSV/pointwise NPZ outputs and a downloadable figure archive. Crowded labels found during initial inspection were refined; --render-only can redraw figures from tables without recalculating metrics.
+
+Mean within-seed Spearman associations with signed log-loss gaps range from 0.898 (forward KL) to 0.915 (JS); all six methods are close in this pilot. These are descriptive means across a fixed 11-candidate pool, not superiority tests or calibrated utility thresholds. Small numerical differences do not establish a winner. The scope is one DGP/probe and two mechanisms; severity structure can drive high association. Brier discrepancy is distinct from outcome Brier loss and W1 is not independent of TV here.
+
+Implementation checks: all saved inputs aligned; 110 unique seed/condition combinations; pointwise metrics (11,2000,7) per seed; prior source scores/gaps reproduced to maximum absolute difference 1.5543122344752192e-15; metric ranges and Brier/W1 identities verified. Source/input hashes, exact environment and zero new model fits recorded. Earlier experiments unchanged. Stage D first presentation pass complete; deeper empirical discrimination, new replications and mathematics remain future work.

@@ -159,3 +159,7 @@ Verified the original brief rather than inferring its requirements from the earl
 ## Metric-centred individual pipeline revision — 16 November 2026
 
 User confirmed a comparative-diagnostics focus. Refined the canonical plan, archived the previous version, aligned README/current progress/agent instructions and preserved the execution-review gate. Proposed next computation is a saved-prediction diagnostic comparison; no experiments or calculations were run. This planning milestone changes only the user's own project, not the shared cohort repository.
+
+## Presentation-first comparison - 16 November 2026
+
+User approved producing a first presentable diagnostic-comparison output and deferring mathematical explanation. Completed four inspected PNG/SVG figure sets and caption/talk-track package from existing forecasts; zero new model fits. Six nonredundant methods rank candidates broadly similarly in this pilot, with no superiority inference. Full tables, pointwise metrics, conventions, input hashes, environment snapshot and export archive are saved in outputs/diagnostic-comparison-2026-11-16/. Updated current pipeline/status accordingly.

@@ -1,0 +1,15 @@
+{
+  "saved_inputs_aligned": true,
+  "unique_seed_candidates": 110,
+  "pointwise_shape_per_seed": [
+    11,
+    2000,
+    7
+  ],
+  "old_scores_reproduced_max_abs_error": 1.5543122344752192e-15,
+  "brier_vector_factor_checked": true,
+  "wasserstein_equals_TV_checked": true,
+  "finite_values_and_metric_ranges_checked": true,
+  "proper_score_regret_identities_checked": true,
+  "new_model_fits": 0
+}

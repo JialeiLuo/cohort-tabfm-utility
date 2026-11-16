@@ -2,7 +2,7 @@
 
 Revised 16 November 2026. This is the canonical current plan. The previous plan is retained in docs/archive/pipeline_2026-11-16_before_metric_focus.md; older supplied instructions remain in docs/PIPELINE_HISTORY_2026-11-16.md and Git history. Completed data and result records are unchanged.
 
-**Current position: C, review of the metric-comparison protocol. The user has requested this planning refinement, not execution. Wait for approval or a request to continue before Stage D computations or new inference.**
+**Current position: Stage D first presentation milestone COMPLETE. The user authorised a presentable diagnostic comparison on saved predictions and deferred mathematical explanation. Review the figure pack before deciding further work; no new model runs are authorised by this milestone.**
 
 ## 1. Individual research focus
 
@@ -24,10 +24,10 @@ A substantial contribution would contain: precise targets/conventions; a reprodu
 |---|---|---|
 | A. Learn the probe | Context/query explanation, probability inspection, context-size demonstration | Completed |
 | B. Build an exploratory testbed | Known truth, matched contexts, two corruption mechanisms, saved forecasts | Completed |
-| C. Define the comparison | Review question, diagnostics, risk targets, conventions and scope | **HERE: plan refined; awaiting approval to execute** |
-| D. Diagnostic comparison on saved predictions | Metric definitions, paired comparisons, plots and candidate phenomena | Proposed immediate next milestone; no new TabPFN inference |
+| C. Define the comparison | Review question, diagnostics, risk targets, conventions and scope | Approved for the initial saved-prediction figure comparison |
+| D. Diagnostic comparison on saved predictions | Metric definitions, paired comparisons, plots and presentation notes | First presentation pass complete: four PNG/SVG figure sets and full tables |
 | E. Focused replication and design controls | Confirm one selected phenomenon with separated randomness/reference effects | Planned, after D |
-| F. Mathematical explanation | Explain the phenomenon and identify its assumptions/limits | Planned, tied to D/E observations |
+| F. Mathematical explanation | Explain the phenomenon and identify its assumptions/limits | Deferred by the user; not needed to finish the current figure milestone |
 | G. One justified scope check | Add a distinct failure, DGP/probe or outcome geometry only if needed | Optional, not a broad sweep |
 | H. Individual contribution/write-up | Defensible findings, reproducibility, limitations and cohort integration | Planned |
 
@@ -75,7 +75,7 @@ Known identities are interpretation anchors, not empirical discoveries: if F=P, 
 No universal significance/acceptance threshold is presumed. Retain natural logs, a declared numerical-floor policy and exact class/query alignment. Do not silently mix historical clipped versus raw arrays; preserve original results and label any alternative numerical convention.
 
 - [x] Definitions, scope and proposed targets written in this plan.
-- [ ] User approves/adjusts the comparison before computation.
+- [x] User authorised the first presentation-focused diagnostic comparison; mathematical explanation deferred.
 
 ## 6. D - First substantial milestone: saved-prediction comparison
 
@@ -137,3 +137,9 @@ Deliverable: a bounded sensitivity/application check, or a documented reason not
 ## 12. Execution and repository rule
 
 Current activity is planning/review only. This revision does not authorise Stage D execution or later model runs. Resume incrementally when the user approves or asks to continue. At each substantial milestone save code/results/interpretation, refresh relevant version records, update PROGRESS.md, push once to the PRIVATE repository, verify privacy and remote commit, and notify the user. Do not change the cohort's shared repository without explicit instructions.
+
+## Presentation-first milestone - 16 November 2026
+
+The user authorised a first presentable comparison and explicitly deferred mathematical explanation. Completed: alignment and formula/identity audit, six nonredundant diagnostics plus binary W1 identity control on 110 existing contexts, signed/absolute log/Brier risk targets, four inspected PNG/SVG figure pairs, within-seed descriptive rank summaries, captions and speaking notes. No new model fitting or data generation ran. See outputs/diagnostic-comparison-2026-11-16/README.md. The figure pack is sufficient for this requested milestone; detailed tail/reference-case work, fresh replication and mathematical explanation are not prerequisites for delivery and remain future work.
+
+The earlier checklist describes the fuller investigation; not every exploratory/theoretical question is completed by producing these figures. The next activity is reviewing/presenting these outputs, not automatically launching Stages E/F. The old planning-review gate has been superseded by this explicit user authorisation for the completed Stage D presentation pass.

@@ -1,0 +1,128 @@
+{
+  "purpose": "Presentation-ready exploratory comparison on existing predictions",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "unique_candidates": 110,
+  "pool": "Per seed: one independent clean + five positive label-flip + five positive X2-shuffle contexts; duplicate clean removed.",
+  "n_queries": 2000,
+  "metrics": [
+    "reverse_kl",
+    "forward_kl",
+    "js_divergence",
+    "brier_discrepancy",
+    "total_variation",
+    "hellinger",
+    "wasserstein_1"
+  ],
+  "primary_nonredundant_metrics": [
+    "reverse_kl",
+    "forward_kl",
+    "js_divergence",
+    "brier_discrepancy",
+    "total_variation",
+    "hellinger"
+  ],
+  "floor": 1e-12,
+  "convention": "All forecasts cast to float64, clipped to [1e-12,1] and row-normalised consistently. Natural-log JS divergence, normalized Hellinger distance, scalar binary Brier-induced discrepancy. Query means of pointwise metrics. Binary W1 on support {0,1} with unit cost.",
+  "risk": "Original-truth expected log and scalar Brier risk; expected over Y, empirical original-X mean. Signed candidate-minus-reference gaps; absolute magnitude reported separately.",
+  "ranks": "Within each seed rank 11 mixed candidates, then summarise ten coefficients. Severity/condition points are not independent replications; pools can drive associations. No p-values, superiority test or calibrated cutoff.",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "matplotlib": "3.10.3"
+  },
+  "provenance": [
+    {
+      "path": "outputs/phase3-label-noise-2026-11-16/seed-42/data_and_predictions.npz",
+      "sha256": "1b2a3f2391a8cc160a41f78cb00b974a5a8acfdd20cbe3b72578ad485420b22e"
+    },
+    {
+      "path": "outputs/phase3-feature-shuffle-2026-11-16/seed-42/data_and_predictions.npz",
+      "sha256": "1af095c11b0569d5065e6253d4495f94eaf9485d823b1a884dab4bd205c056ce"
+    },
+    {
+      "path": "outputs/phase3-label-noise-2026-11-16/seed-43/data_and_predictions.npz",
+      "sha256": "f21a69436b8dafec38ee2f56ca6ec04d92b10df4f2adfa723ef519401a6de4d4"
+    },
+    {
+      "path": "outputs/phase3-feature-shuffle-2026-11-16/seed-43/data_and_predictions.npz",
+      "sha256": "4b690afd87fcc3b9cbf25ecf98a7cac3e4631a2809004f755e71fba80177027b"
+    },
+    {
+      "path": "outputs/phase3-label-noise-2026-11-16/seed-44/data_and_predictions.npz",
+      "sha256": "d85d3ac151f9203bd1b730267b4e3d0a4b6f2eed5d46b6a7a459779c54982312"
+    },
+    {
+      "path": "outputs/phase3-feature-shuffle-2026-11-16/seed-44/data_and_predictions.npz",
+      "sha256": "b2966fd1888695f3aa516d21fc11bcc6bb8c5f06dab512c9530a4eaa7e46c512"
+    },
+    {
+      "path": "outputs/phase3-label-noise-2026-11-16/seed-45/data_and_predictions.npz",
+      "sha256": "1fc734fea4f61e8d5769488d8be02e1e43f70a7887b970c735cad12d7aa95bcb"
+    },
+    {
+      "path": "outputs/phase3-feature-shuffle-2026-11-16/seed-45/data_and_predictions.npz",
+      "sha256": "21c7699e1ead65a06e44d118d4348d1bc04567c21272018643b5fef4e515b69c"
+    },
+    {
+      "path": "outputs/phase3-label-noise-2026-11-16/seed-46/data_and_predictions.npz",
+      "sha256": "814fc8f8e885711d8f5c2bf56535c9439efff9589908a8f684e794e2ddfc9369"
+    },
+    {
+      "path": "outputs/phase3-feature-shuffle-2026-11-16/seed-46/data_and_predictions.npz",
+      "sha256": "1db93d494e3da3dddf22398c86980c5244e7af048df45c10c4ddb7cff88c0713"
+    },
+    {
+      "path": "outputs/phase3-label-noise-2026-11-16/seed-47/data_and_predictions.npz",
+      "sha256": "e873633a715fe8f583fac84b1c5fe384edc3a1c940c19a839e6aa74570245006"
+    },
+    {
+      "path": "outputs/phase3-feature-shuffle-2026-11-16/seed-47/data_and_predictions.npz",
+      "sha256": "a5e6b2df7ff18f4354aab13e5b1cbe4d20e131a7b5206d6ceff764dee6c54de3"
+    },
+    {
+      "path": "outputs/phase3-label-noise-2026-11-16/seed-48/data_and_predictions.npz",
+      "sha256": "26b28a9dc55d8c304eba8ef9da97c99f5baeb161c80e27faeb7877cf65ed5d1a"
+    },
+    {
+      "path": "outputs/phase3-feature-shuffle-2026-11-16/seed-48/data_and_predictions.npz",
+      "sha256": "1e38d087d6df6be23c5e3f65003bc8086b41f0a4d107712b0941b71f13b69c8d"
+    },
+    {
+      "path": "outputs/phase3-label-noise-2026-11-16/seed-49/data_and_predictions.npz",
+      "sha256": "b7b7ee9d757d36fd71768580b1f9801e01a3dd25b90e2374386c9e664eaa1118"
+    },
+    {
+      "path": "outputs/phase3-feature-shuffle-2026-11-16/seed-49/data_and_predictions.npz",
+      "sha256": "3d8ef26e45f31ac40abb47b2010c342c47cb84141b7edc87f02c1f825fa9c0a1"
+    },
+    {
+      "path": "outputs/phase3-label-noise-2026-11-16/seed-50/data_and_predictions.npz",
+      "sha256": "4eb0640bd0e92dad2780cfeef15f4fb55db480fa02f89010a22729b154d4bad5"
+    },
+    {
+      "path": "outputs/phase3-feature-shuffle-2026-11-16/seed-50/data_and_predictions.npz",
+      "sha256": "d06f1e58ec59f04b112fef1d6023a321d0c70a114eadf9591ebde2706dc70d3c"
+    },
+    {
+      "path": "outputs/phase3-label-noise-2026-11-16/seed-51/data_and_predictions.npz",
+      "sha256": "f7d968f83eb0cbbee52f9426b835db54117861b203776bf796b8b113f0281a21"
+    },
+    {
+      "path": "outputs/phase3-feature-shuffle-2026-11-16/seed-51/data_and_predictions.npz",
+      "sha256": "e2cf9e35b5b554668c68364d7483c4c79afda2650464357d592df4830fb977e5"
+    }
+  ],
+  "new_model_fits": 0,
+  "prior_result_max_absolute_difference": 1.5543122344752192e-15
+}
