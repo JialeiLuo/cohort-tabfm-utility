@@ -102,3 +102,7 @@ The user requested a private GitHub repository with updates after each work mile
 GitHub publication milestone: repository [JialeiLuo/cohort-tabfm-utility](https://github.com/JialeiLuo/cohort-tabfm-utility); persistent instruction to update after each completed research milestone is in AGENTS.md. The setup includes code, notes, results/data, figures, pipeline, progress and the project brief. Environments, caches and downloaded weights are excluded and reproducibility versions/hashes are retained.
 
 Private archive verification: initial publication completed on 16 November 2026. All 68 initial research files plus repository configuration were uploaded. Subsequent work milestones must use the privacy-verifying sync procedure.
+
+## Version-record milestone — 16 November 2026
+
+The user requested an explicit GitHub record of Python/TabPFN/etc. Both installed environments were inspected live. Added ENVIRONMENT.md, environments/versions.json, two full dependency snapshots and scripts/record_versions.py. The record distinguishes active research (Python 3.12.14, TabPFN 6.4.1, PyTorch 2.2.2) from the separate Iris example (Python 3.12.12, TabPFN 2.0.9). Exact checkpoint hashes and platform details are included. Persistent instructions now require refreshing version records before new experiments and pushing them with each milestone. No package or model was changed.

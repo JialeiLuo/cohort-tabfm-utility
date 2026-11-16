@@ -8,3 +8,4 @@
 - If GitHub sign-in or a network failure blocks syncing, preserve a local commit and clearly report that it has not been pushed. Do not claim remote sync succeeded without verification.
 - Do not commit environments, caches, downloaded model weights or credentials. Preserve environment/checkpoint versions and hashes for reproducibility.
 - Never make the repository public, force-push or overwrite remote work without explicit instructions.
+- User instruction: keep Python, TabPFN, PyTorch and other dependency versions recorded in GitHub. Before new experiments run scripts/record_versions.py, preserve per-experiment version metadata, and commit the central ENVIRONMENT.md/environments records with the milestone. Explain intentional version changes in PROGRESS.md.
