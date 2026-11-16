@@ -1,0 +1,64 @@
+Seed 43: X2 shuffle beta=0.00, changed rows=0/200
+Seed 43: X2 shuffle beta=0.10, changed rows=19/200
+Seed 43: X2 shuffle beta=0.25, changed rows=50/200
+Seed 43: X2 shuffle beta=0.50, changed rows=100/200
+Seed 43: X2 shuffle beta=0.75, changed rows=149/200
+Seed 43: X2 shuffle beta=1.00, changed rows=197/200
+Completed feature-shuffle seed 43
+Seed 44: X2 shuffle beta=0.00, changed rows=0/200
+Seed 44: X2 shuffle beta=0.10, changed rows=18/200
+Seed 44: X2 shuffle beta=0.25, changed rows=47/200
+Seed 44: X2 shuffle beta=0.50, changed rows=99/200
+Seed 44: X2 shuffle beta=0.75, changed rows=149/200
+Seed 44: X2 shuffle beta=1.00, changed rows=198/200
+Completed feature-shuffle seed 44
+Seed 45: X2 shuffle beta=0.00, changed rows=0/200
+Seed 45: X2 shuffle beta=0.10, changed rows=20/200
+Seed 45: X2 shuffle beta=0.25, changed rows=50/200
+Seed 45: X2 shuffle beta=0.50, changed rows=99/200
+Seed 45: X2 shuffle beta=0.75, changed rows=150/200
+Seed 45: X2 shuffle beta=1.00, changed rows=199/200
+Completed feature-shuffle seed 45
+Seed 46: X2 shuffle beta=0.00, changed rows=0/200
+Seed 46: X2 shuffle beta=0.10, changed rows=17/200
+Seed 46: X2 shuffle beta=0.25, changed rows=49/200
+Seed 46: X2 shuffle beta=0.50, changed rows=98/200
+Seed 46: X2 shuffle beta=0.75, changed rows=149/200
+Seed 46: X2 shuffle beta=1.00, changed rows=200/200
+Completed feature-shuffle seed 46
+Seed 47: X2 shuffle beta=0.00, changed rows=0/200
+Seed 47: X2 shuffle beta=0.10, changed rows=17/200
+Seed 47: X2 shuffle beta=0.25, changed rows=49/200
+Seed 47: X2 shuffle beta=0.50, changed rows=99/200
+Seed 47: X2 shuffle beta=0.75, changed rows=150/200
+Seed 47: X2 shuffle beta=1.00, changed rows=199/200
+Completed feature-shuffle seed 47
+Seed 48: X2 shuffle beta=0.00, changed rows=0/200
+Seed 48: X2 shuffle beta=0.10, changed rows=17/200
+Seed 48: X2 shuffle beta=0.25, changed rows=49/200
+Seed 48: X2 shuffle beta=0.50, changed rows=100/200
+Seed 48: X2 shuffle beta=0.75, changed rows=149/200
+Seed 48: X2 shuffle beta=1.00, changed rows=198/200
+Completed feature-shuffle seed 48
+Seed 49: X2 shuffle beta=0.00, changed rows=0/200
+Seed 49: X2 shuffle beta=0.10, changed rows=20/200
+Seed 49: X2 shuffle beta=0.25, changed rows=50/200
+Seed 49: X2 shuffle beta=0.50, changed rows=97/200
+Seed 49: X2 shuffle beta=0.75, changed rows=148/200
+Seed 49: X2 shuffle beta=1.00, changed rows=200/200
+Completed feature-shuffle seed 49
+Seed 50: X2 shuffle beta=0.00, changed rows=0/200
+Seed 50: X2 shuffle beta=0.10, changed rows=20/200
+Seed 50: X2 shuffle beta=0.25, changed rows=48/200
+Seed 50: X2 shuffle beta=0.50, changed rows=100/200
+Seed 50: X2 shuffle beta=0.75, changed rows=150/200
+Seed 50: X2 shuffle beta=1.00, changed rows=198/200
+Completed feature-shuffle seed 50
+Seed 51: X2 shuffle beta=0.00, changed rows=0/200
+Seed 51: X2 shuffle beta=0.10, changed rows=19/200
+Seed 51: X2 shuffle beta=0.25, changed rows=47/200
+Seed 51: X2 shuffle beta=0.50, changed rows=100/200
+Seed 51: X2 shuffle beta=0.75, changed rows=149/200
+Seed 51: X2 shuffle beta=1.00, changed rows=200/200
+Completed feature-shuffle seed 51
+Finished requested seeds in 145.1s

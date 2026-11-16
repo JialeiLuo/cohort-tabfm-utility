@@ -1,6 +1,6 @@
 # Software and model versions
 
-Current installed versions, verified 2026-11-16T10:43:07+00:00. The research environment is the default for continuing the pipeline. The Iris environment is retained as a separate installation example; its results are not pooled with research results.
+Current installed versions, verified 2026-11-16T10:59:27+00:00. The research environment is the default for continuing the pipeline. The Iris environment is retained as a separate installation example; its results are not pooled with research results.
 
 | Component | Active research environment | Iris installation example |
 |---|---|---|

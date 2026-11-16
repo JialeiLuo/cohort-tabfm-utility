@@ -1,0 +1,8 @@
+Seed 42: X2 shuffle beta=0.00, changed rows=0/200
+Seed 42: X2 shuffle beta=0.10, changed rows=20/200
+Seed 42: X2 shuffle beta=0.25, changed rows=50/200
+Seed 42: X2 shuffle beta=0.50, changed rows=99/200
+Seed 42: X2 shuffle beta=0.75, changed rows=147/200
+Seed 42: X2 shuffle beta=1.00, changed rows=200/200
+Completed feature-shuffle seed 42
+Finished requested seeds in 11.7s

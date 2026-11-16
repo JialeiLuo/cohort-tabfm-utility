@@ -1,0 +1,36 @@
+{
+  "phase": 3,
+  "task": "3.7",
+  "mechanism": "Partial within-subset permutation of X2; X1 and y unchanged",
+  "betas": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "planned_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "n_context": 200,
+  "n_test": 2000,
+  "rng": "NumPy SeedSequence([20261116,seed,37]); one random order gives nested selected subsets; fresh within-subset permutations at each nonzero size.",
+  "dgp": "X1,X2 iid N(0,1); Y|X ~ Bernoulli(sigmoid(2X1+X2))",
+  "checkpoint_sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49",
+  "parameter_sha256": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+  "model": "TabPFN V2; CPU; 2 estimators; 4 threads; fit_preprocessors",
+  "model_seed": 42,
+  "design": "Reuse all ten earlier reference, synthetic-base and original-test datasets and both control predictions. For beta, select round(200 beta) rows and randomly reassign their X2 values among them. Each feature marginal, label count and the entire (X1,Y) sample are preserved. Feature joint sample and X2-label dependence may change. Report realised changed fraction, not just selected fraction.",
+  "interpretation": "Population limit at full random X2 reassignment: conditional becomes E_Z sigmoid(2x1+Z), retaining X1 signal. This differs from 50% label noise which removes all feature-label signal. Finite permutations can retain fixed points and chance correlations.",
+  "caveats": "Beta is selected-row fraction, not label-flip probability. Selected sets are nested but assignments are not nested. Equal nominal fractions across mechanisms do not represent matched severity. Only one draw of the permutation per seed and severity; no diagnostic threshold or reliability guarantee."
+}

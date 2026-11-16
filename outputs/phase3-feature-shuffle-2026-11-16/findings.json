@@ -1,0 +1,12 @@
+{
+  "monotone_runs": {
+    "expected_log_loss": 2,
+    "reverse_kl_candidate_reference": 0
+  },
+  "full_shuffle_expected_log_loss": 0.5120043503284732,
+  "x1_only_population_expected_log_loss": 0.4961973940288793,
+  "cross_mechanism_pairs": 250,
+  "signed_gap_rank_discordant_pairs": 21,
+  "absolute_gap_rank_discordant_pairs": 28,
+  "caution": "Exploratory finite-grid comparison. The 250 pairs share ten seeds and are dependent; these counts are not independent trials, confidence levels or formal guarantee tests."
+}

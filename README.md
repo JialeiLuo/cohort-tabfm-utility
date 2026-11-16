@@ -1,23 +1,38 @@
-# Cohort Project
+# Cohort Project — TabFM predictive utility
 
-Open outputs/ for the experiment, records, results and proposal.
+Oxford EIT CDT cohort research: can a fixed Tabular Foundation Model assess synthetic-data predictive quality, and how does candidate/reference reverse KL relate to downstream utility?
 
-Run from this folder:
+## Start here
 
-```sh
-work/tabpfn-py312/bin/python outputs/tabpfn_pilot.py
-```
+- [Current progress and next milestone](PROGRESS.md)
+- [Latest results: second corruption mechanism and first two-mechanism comparison](outputs/phase3-feature-shuffle-2026-11-16/REPORT.md)
+- [Experiment index](EXPERIMENTS.md)
+- [Research pipeline supplied by the user](RESEARCH_PIPELINE.md)
+- [Verified software versions and exact model hashes](ENVIRONMENT.md)
+- [What implementation checks mean](docs/IMPLEMENTATION_CHECKS.md)
 
-The Python environment remains in its original location because virtual environments contain absolute paths. work/tabpfn-py312 is a shortcut to that environment. The experiment files and model weights have moved here. Synced sources remain read-only in the ChatGPT project mirror.
+## Current result
 
-New unrelated tasks should each get a separate folder under /Users/luojialei/Desktop/ChatGPT/Codex. Work on this cohort project belongs in this folder.
+Phase 3 is complete for two controlled corruption mechanisms over ten data seeds: label flipping and partial reassignment of X2. Both use independent 200-row reference/synthetic contexts, 2,000 original-population test rows per seed and one fixed pretrained TabPFN V2. No learned synthetic generator has been trained.
 
-## Current research and version history
+Full X2 reassignment preserves every feature marginal and the exact label counts, but mean expected log loss rises from 0.4443 (clean synthetic) to 0.5120. Useful X1 signal remains. Candidate/reference disagreement is not automatically deterioration; clean contexts can improve truth loss. The initial cross-mechanism comparison contains exploratory ranking inversions, not a universal diagnostic failure theorem or reliability guarantee.
 
-Start with [PROGRESS.md](PROGRESS.md) and [RESEARCH_PIPELINE.md](RESEARCH_PIPELINE.md). The latest completed milestone is Phase 3 label-noise tasks 3.1–3.6 across ten seeds; see [the results report](outputs/phase3-label-noise-2026-11-16/REPORT.md). The second corruption mechanism (3.7) is next. The Phase 2 baseline remains in outputs/phase2-baseline-2026-11-16/. Earlier exploratory studies remain preserved separately. The project brief is in reference/cohort_project.pdf.
+Next: inspect and replicate selected diagnostic/utility discrepancies before expanding the investigation. Reports describe the exact design, variability and limitations.
 
-This folder is maintained in a private GitHub repository. See [GITHUB_SYNC.md](GITHUB_SYNC.md) for what is versioned and the per-milestone update procedure.
+## Project layout
 
-## Software versions
+| Location | Contents |
+|---|---|
+| outputs/ | Existing experiment scripts, saved datasets/predictions, reports, plots and historical exploratory notes; see its index |
+| environments/ | Machine-readable versions and complete dependency snapshots |
+| scripts/ | Version-recording and privacy-verifying GitHub sync helpers |
+| reference/ | Original project brief |
+| docs/ | Detailed historical research log and methodological explanations |
+| cohort-tabpfn/ | Separate Iris installation example; not the active research environment |
+| work/ | Local research environment and downloaded models; excluded from Git |
 
-See [ENVIRONMENT.md](ENVIRONMENT.md) for the verified Python, TabPFN and dependency versions, exact model checkpoints, and complete dependency snapshots.
+The research Python is work/tabpfn-py312/bin/python. On this laptop it links to the original isolated environment. Dependencies and model files are recreated separately on a new machine; see ENVIRONMENT.md. Prior scripts/results remain in place to preserve working imports and historical records.
+
+## Private GitHub archive
+
+Updates are grouped into substantial milestones: completed experiment batch, verified outputs, interpretation and progress record, or a coherent maintenance batch. Each push is reported to the user and verified private and in sync. See [GITHUB_SYNC.md](GITHUB_SYNC.md). No background file watcher is implied.

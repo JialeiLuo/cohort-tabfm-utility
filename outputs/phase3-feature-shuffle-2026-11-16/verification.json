@@ -1,0 +1,12 @@
+{
+  "seed_count": 10,
+  "recomputed_shuffle_conditions": 60,
+  "unique_cross_mechanism_points": 110,
+  "cross_mechanism_rank_pairs": 250,
+  "all_feature_and_label_preservation_checks_passed": true,
+  "source_array_hashes_verified": true,
+  "all_control_arrays_reused_exactly": true,
+  "saved_probability_metrics_recomputed": true,
+  "proper_score_and_gap_identities_checked": true,
+  "population_benchmark_quadrature_converged": true
+}

@@ -1,0 +1,18 @@
+{
+  "seed": 45,
+  "source": "outputs/phase3-label-noise-2026-11-16/seed-45",
+  "reference_and_clean_predictions_reused": true,
+  "parameter_sha256": "8ddd93fd4473af87d84ab854dd0e843ded031170d3a672c3edf8050c0c499206",
+  "test_x_sha256": "0fbf3704d4e09e17906eb6b1eb2e5e34dcb3255585bf4c445f92f3c2de74f040",
+  "source_data_sha256": "1fc734fea4f61e8d5769488d8be02e1e43f70a7887b970c735cad12d7aa95bcb",
+  "checks": {
+    "x1_unchanged": true,
+    "labels_unchanged": true,
+    "x2_values_and_all_univariate_marginals_preserved": true,
+    "nested_selection_masks": true,
+    "valid_permutation_mappings": true,
+    "unselected_rows_unchanged": true,
+    "fixed_model_state_checked_for_every_new_prediction": true,
+    "clean_control_matches_prior_metrics": true
+  }
+}
