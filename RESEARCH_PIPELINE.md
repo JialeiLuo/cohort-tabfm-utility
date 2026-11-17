@@ -155,3 +155,14 @@ Current presentation is presentations/2026-11-17/results-focused/predictive_diag
 ### LaTeX results report — 17 November 2026
 
 The requested current output is the four-page PDF and source in reports/2026-11-17/diagnostic-comparison/. Slide decks are optional historical artifacts. Stage D results remain unchanged; further model runs, inference and mathematical work remain deferred.
+
+### Specific next-stage plan — 17 November 2026
+
+Planning revision, not execution authorization. The live LaTeX report now includes a planned-next-analyses section.
+
+1. Use existing forecasts: report agreement separately within each mechanism and the mixed pool. Inspect clean plus two mildest positive levels per mechanism, recognizing that correlations across three candidates are coarse; use paired ordering errors and risk differences as well. Define a few primary diagnostic contrasts before formal tests. Estimate paired differences between within-seed correlations using whole-seed-block bootstrap intervals, preserving every candidate and metric within each resampled seed. Ten blocks may give unstable intervals; shared points are not independent replicates. Existing-data comparisons are exploratory; lack of significance is not equivalence.
+2. Find one empirical pattern via rank disagreements, similar-discrepancy/different-risk pairs, reference-confidence/reference-error strata and influential query contributions. Form one narrow conjecture and then seek an identity, approximation, bound or counterexample, with fresh-data confirmation for selected findings.
+3. Add one targeted corruption motivated by that pattern: e.g. additive feature measurement noise or under-representation of an input region, controlling context size and retaining the original test population. This tests evaluator differences, not a generic failure catalogue.
+4. Consider known-Gaussian regression with separate mean/variance distortions if it resolves a distinct question. Separate MSE utility from probabilistic scoring, audit distribution integration/tails, and exploit outcome geometry beyond binary W1=TV. Avoid a generic classification-versus-regression superiority study.
+
+Immediate deliverable is the statistical comparison and a selected pattern. No new calculations, inference, replication or theoretical result was produced by this revision. Primary comparisons should be declared before formal testing; current exploratory plots cannot be treated as prospectively registered evidence.

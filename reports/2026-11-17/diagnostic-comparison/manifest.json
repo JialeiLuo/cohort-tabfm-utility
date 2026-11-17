@@ -10,5 +10,10 @@
   "scientific_versions": "../../../ENVIRONMENT.md",
   "new_inference": false,
   "scope": "Descriptive six-diagnostic pilot; mathematical explanation deferred",
-  "validation": "Four pages rendered and visually reviewed; cross-references resolved; no box warnings; displayed risks agree with saved CSV."
+  "validation": "Four pages rendered and visually reviewed; cross-references resolved; no box warnings; displayed risks agree with saved CSV.",
+  "current_source_sha256": "ec349ebc60ea74d73cc2aa02f19f09ebe5518c25e3a9577d7b7fd8f781075571",
+  "current_source_revision": "Detailed planned next analyses appended; existing results unchanged.",
+  "current_source_compile": "Built-in desktop LaTeX compiler: success,17 November2026.",
+  "pdf_is_previous_snapshot": true,
+  "export_note": "User requested in-place source editing and built-in preview compilation; existing exported PDF not replaced."
 }
