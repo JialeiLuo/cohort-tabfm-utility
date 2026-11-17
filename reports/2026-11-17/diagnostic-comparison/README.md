@@ -1,3 +1,15 @@
+# Final user-approved PDF
+
+**Current final report:** predictive_diagnostics_results.pdf,5 pages, supplied by the user as latex_source.pdf on17 November2026. Saved byte-for-byte without editing or recompiling. All five pages were rendered and reviewed.
+
+The final PDF is authoritative. The local results.tex and latex_source.zip below are earlier editable drafts and do not exactly reproduce this final version; the user has not supplied the corresponding final Overleaf sources. They have been left unchanged. The original generated four-page PDF is preserved in archive/initial_generated_four_page_report.pdf.
+
+No new model experiments or analyses were performed. Shared public repository unchanged.
+
+---
+
+## Historical source-package notes
+
 # Predictive diagnostic comparison: LaTeX results report
 
 **Editable current version:** results.tex and latex_source.zip now include a detailed planned-next-analyses section, successfully compiled in the desktop editor. The existing predictive_diagnostics_results.pdf is the earlier four-page snapshot; compile the current source in the editor or Overleaf for the revised version. Slide decks remain historical/optional.

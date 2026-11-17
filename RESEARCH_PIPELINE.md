@@ -166,3 +166,7 @@ Planning revision, not execution authorization. The live LaTeX report now includ
 4. Consider known-Gaussian regression with separate mean/variance distortions if it resolves a distinct question. Separate MSE utility from probabilistic scoring, audit distribution integration/tails, and exploit outcome geometry beyond binary W1=TV. Avoid a generic classification-versus-regression superiority study.
 
 Immediate deliverable is the statistical comparison and a selected pattern. No new calculations, inference, replication or theoretical result was produced by this revision. Primary comparisons should be declared before formal testing; current exploratory plots cannot be treated as prospectively registered evidence.
+
+### User-final PDF —17 November2026
+
+The authoritative report is the user-provided five-page PDF at reports/2026-11-17/diagnostic-comparison/predictive_diagnostics_results.pdf. Final Overleaf sources have not been supplied; retained local TeX/ZIP are earlier drafts. This delivery changes no experiment results or execution authorization.
