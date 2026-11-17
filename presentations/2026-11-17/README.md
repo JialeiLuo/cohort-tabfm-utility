@@ -1,3 +1,5 @@
+**Current research-update version: [results-focused deck](results-focused/predictive_diagnostics_results.pptx).** The deck below is retained as the earlier explanatory version.
+
 # Predictive diagnostic comparison presentation
 
 16 editable PowerPoint slides: question, toy data, dataset roles, interventions, diagnostic definitions, six-family response charts, disagreement versus risk, ranking summary, conclusions and reproducibility. Each slide includes speaker notes. No new inference or scientific results were generated.

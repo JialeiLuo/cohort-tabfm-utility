@@ -147,3 +147,7 @@ The earlier checklist describes the fuller investigation; not every exploratory/
 ### Presentation file delivered — 17 November 2026
 
 Stage D now includes an editable 16-slide PowerPoint and speaker notes: presentations/2026-11-17/. Presentation preparation is complete; user understanding/rehearsal has not been assessed. No new model runs, replication or mathematical work was launched.
+
+### Results-format revision — 17 November 2026
+
+Current presentation is presentations/2026-11-17/results-focused/predictive_diagnostics_results.pptx: 9 main slides and3 backup, emphasizing side-by-side empirical evidence in the cohort results format. This is an improved presentation of Stage D, not an additional experiment or theoretical result.

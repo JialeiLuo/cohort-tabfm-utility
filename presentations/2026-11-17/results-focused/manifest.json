@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-17",
+  "slides": 12,
+  "main_slides": 9,
+  "backup_slides": 3,
+  "native_charts": 20,
+  "native_tables": 7,
+  "notes": 12,
+  "sha256": "79260408950dd4863b585aede6176ff965fb8fea84252f2d0753e0fa8ab9af8a",
+  "authoring_runtime": "Codex primary runtime 26.1105.12137; Node24.22.1; @oai/artifact-tool",
+  "font": "Helvetica Neue",
+  "source_results": "../../../outputs/diagnostic-comparison-2026-11-16",
+  "scientific_versions": "../../../ENVIRONMENT.md",
+  "reference_repository": "https://github.com/carobgt/predictive-fidelity",
+  "reference_commit": "505b618485b8582f68e530be5159972d7d1a59dc",
+  "source_precision": "Original data.json retains full precision; native chart workbooks use14 significant digits",
+  "validation": "Package/layout/font/native-chart/reimport checks passed with no layout warnings. All slides visually reviewed; also cross-checked LibreOffice rendering. PowerPoint native opening not tested.",
+  "revision": "Results-led replacement of main presentation; original explanatory deck retained."
+}
