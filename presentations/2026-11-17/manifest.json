@@ -1,0 +1,15 @@
+{
+  "created": "2026-11-17",
+  "slides": 16,
+  "native_charts": 15,
+  "native_tables": 7,
+  "speaker_notes": 16,
+  "sha256": "f9263a1b3c2982d1f97ac29f4cac324ea7c32ecd978a6b3b0b64ca178f722cbc",
+  "authoring": "@oai/artifact-tool, bundled Codex runtime",
+  "node": "24.22.1",
+  "font": "Helvetica Neue",
+  "scientific_environment": "../../ENVIRONMENT.md",
+  "source_results": "../../outputs/diagnostic-comparison-2026-11-16/",
+  "chart_numeric_precision": "14 significant digits in embedded chart snapshots; original CSV data retained full precision",
+  "checks": "Package, layout, font, native quantitative charts and reimport passed; all slides rendered and visually reviewed. Native PowerPoint opening not tested."
+}

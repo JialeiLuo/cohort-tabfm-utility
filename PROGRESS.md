@@ -1,6 +1,6 @@
 # Research progress
 
-Updated: 16 November 2026. **Current position: Stage D initial presentation-ready diagnostic comparison completed. Mathematical explanation is deferred at the user's request.** The completed Phase 3 exploratory outputs remain available. Previous detailed entries are preserved in [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md).
+Updated: 17 November 2026. **Current position: Stage D initial presentation-ready diagnostic comparison completed. Mathematical explanation is deferred at the user's request.** The completed Phase 3 exploratory outputs remain available. Previous detailed entries are preserved in [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md).
 
 ## Pipeline checklist
 
@@ -94,3 +94,7 @@ Produced and visually inspected four figure sets, each PNG and SVG: label-noise 
 Mean within-seed Spearman associations with signed log-loss gaps range from 0.898 (forward KL) to 0.915 (JS); all six methods are close in this pilot. These are descriptive means across a fixed 11-candidate pool, not superiority tests or calibrated utility thresholds. Small numerical differences do not establish a winner. The scope is one DGP/probe and two mechanisms; severity structure can drive high association. Brier discrepancy is distinct from outcome Brier loss and W1 is not independent of TV here.
 
 Implementation checks: all saved inputs aligned; 110 unique seed/condition combinations; pointwise metrics (11,2000,7) per seed; prior source scores/gaps reproduced to maximum absolute difference 1.5543122344752192e-15; metric ranges and Brier/W1 identities verified. Source/input hashes, exact environment and zero new model fits recorded. Earlier experiments unchanged. Stage D first presentation pass complete; deeper empirical discrimination, new replications and mathematics remain future work.
+
+## PowerPoint milestone — 17 November 2026
+
+Produced a 16-slide editable deck in presentations/2026-11-17/ with 15 native charts, seven native tables and speaker notes on all slides. The deck explains the data law, dataset roles, interventions, ordered diagnostic definitions, response plots, risk associations, ranking summaries and limits. Uses own saved results only; no new inference. Saved authoring source, source tables and file-hash manifest. Structural/layout/font/native-chart/import checks passed and all final slides were rendered and reviewed; native PowerPoint opening was not tested. Shared cohort repository unchanged. Further theory and model runs remain deferred.

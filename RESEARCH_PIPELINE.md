@@ -143,3 +143,7 @@ Current activity is planning/review only. This revision does not authorise Stage
 The user authorised a first presentable comparison and explicitly deferred mathematical explanation. Completed: alignment and formula/identity audit, six nonredundant diagnostics plus binary W1 identity control on 110 existing contexts, signed/absolute log/Brier risk targets, four inspected PNG/SVG figure pairs, within-seed descriptive rank summaries, captions and speaking notes. No new model fitting or data generation ran. See outputs/diagnostic-comparison-2026-11-16/README.md. The figure pack is sufficient for this requested milestone; detailed tail/reference-case work, fresh replication and mathematical explanation are not prerequisites for delivery and remain future work.
 
 The earlier checklist describes the fuller investigation; not every exploratory/theoretical question is completed by producing these figures. The next activity is reviewing/presenting these outputs, not automatically launching Stages E/F. The old planning-review gate has been superseded by this explicit user authorisation for the completed Stage D presentation pass.
+
+### Presentation file delivered — 17 November 2026
+
+Stage D now includes an editable 16-slide PowerPoint and speaker notes: presentations/2026-11-17/. Presentation preparation is complete; user understanding/rehearsal has not been assessed. No new model runs, replication or mathematical work was launched.

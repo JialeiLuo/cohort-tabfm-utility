@@ -32,3 +32,7 @@ Existing scripts/results remain in outputs/ to preserve working imports and hist
 ## Private repository updates
 
 Updates are grouped into substantial verified milestones. Code, outputs, versions and progress are pushed together; privacy and remote commit are checked and the user is notified. See GITHUB_SYNC.md. The shared cohort repository is unchanged.
+
+## Presentation — 17 November 2026
+
+[Editable PowerPoint with speaker notes](presentations/2026-11-17/predictive_diagnostics_comparison.pptx) · [Contents and provenance](presentations/2026-11-17/README.md)
