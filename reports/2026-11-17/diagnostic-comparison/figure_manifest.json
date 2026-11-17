@@ -1,0 +1,13 @@
+{
+  "source": "/Users/luojialei/Desktop/ChatGPT/Codex/Cohort Project/outputs/diagnostic-comparison-2026-11-16",
+  "python": "3.12.12",
+  "numpy": "2.4.2",
+  "matplotlib": "3.10.8",
+  "inputs": {
+    "candidate_metrics.csv": "d263b4adeb563f6444f6c47d3b9a991f3b40074ff266f3cdb2545e90d76bed0c",
+    "rank_summary.csv": "70b71f6a03e3926d6415f2050825cb89b68cd79682af1071dab9adb1dffc341c",
+    "within_seed_metric_agreement.csv": "a1884974c7bd7d6e7b489ee899f0efc825aa9ff2fddc682ed0f228a270d3cc66"
+  },
+  "new_model_inference": false,
+  "new_metric_estimation": false
+}

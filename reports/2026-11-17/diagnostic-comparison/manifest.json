@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-17",
+  "pages": 4,
+  "format": "LaTeX article, A4,11pt",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.24 (TeX Live 2022)",
+  "report_sha256": "c3d66a7059768bbd06d139013a7027a864408176b632ff8eaaad8be2cea3fd86",
+  "report_bytes": 382445,
+  "figure_count": 4,
+  "source_results": "../../../outputs/diagnostic-comparison-2026-11-16/",
+  "scientific_versions": "../../../ENVIRONMENT.md",
+  "new_inference": false,
+  "scope": "Descriptive six-diagnostic pilot; mathematical explanation deferred",
+  "validation": "Four pages rendered and visually reviewed; cross-references resolved; no box warnings; displayed risks agree with saved CSV."
+}

@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,graphicx,microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\usepackage{fancyhdr,float}
+\hypersetup{pdftitle={Comparing predictive diagnostics under controlled context corruption},pdfauthor={Jialei Luo}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Predictive diagnostic comparison}\fancyhead[R]{\small Jialei Luo}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\textfloatsep}{9pt}\setlength{\intextsep}{8pt}
+\captionsetup{skip=5pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\JS}{\operatorname{JS}}
+\newcommand{\sigmoid}{\operatorname{sigmoid}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Comparing predictive diagnostics under controlled context corruption}\par
+\vspace{5pt}
+Jialei Luo\quad Oxford EIT CDT\quad 17 November 2026
+\end{center}
+\vspace{-6pt}
+\textbf{Summary.} Six nonredundant predictive diagnostics were applied to the same saved TabPFN forecasts under label noise and feature reassignment. Across ten data seeds, their mean within-seed Spearman correlations with signed expected log-loss deterioration range from $0.898$ to $0.915$. The diagnostics respond to substantial corruption and largely agree on candidate ordering in this pilot. These descriptive differences do not establish a best diagnostic or a universal reliability threshold.
+
+\section{Question and executed design}
+The question is whether different measures of agreement between a synthetic-context predictor and a reference-context predictor give similar assessments, and how those assessments relate to a specified predictive risk. TabPFN is held fixed as the predictive probe. This is a controlled testbed, rather than a comparison of model accuracy or an evaluation of a learned synthetic-data generator.
+
+\textbf{Data and contexts.} The original population is
+\[
+X_1,X_2\stackrel{\mathrm{iid}}{\sim}N(0,1),\qquad
+Y\mid X=x\sim\mathrm{Bernoulli}(p(x)),\quad
+p(x)=\sigmoid(2x_1+x_2).
+\]
+The features are abstract numerical variables; $X_1$ has the larger coefficient on the logit scale. For each data seed $42,\ldots,51$, we use a 200-row reference context $D$, an independent 200-row clean synthetic base $D'$, and 2,000 independent original-population test inputs. Write $F_x=q_D(\cdot\mid x)$ and $G_x=q_{D'}(\cdot\mid x)$. All candidates within a seed use the same reference and test inputs. The evaluator knows $p(x)$; TabPFN does not receive it.
+
+\textbf{Interventions.} Label flips replace $Y$ by $1-Y$ with probability $\alpha\in\{0,.05,.10,.20,.30,.50\}$, using shared uniforms across levels. Feature reassignment selects $\operatorname{round}(200\beta)$ rows and permutes their $X_2$ values within that subset, for $\beta\in\{0,.10,.25,.50,.75,1\}$. This preserves $X_1$, every label, and the univariate $X_2$ values. Subsets are nested, but permutations are redrawn across levels. The clean candidate is counted once: one clean, five positive flip levels and five positive shuffle levels give 11 candidates per seed, or 110 seed--condition points. The two severity parameters are not matched damage scales.
+
+\textbf{Diagnostics.} Let $f=F_x(Y=1)$, $g=G_x(Y=1)$ and $M_x=(F_x+G_x)/2$. Every pointwise quantity below is averaged over the test inputs. Natural logarithms are used.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Diagnostic & Pointwise definition \\
+\midrule
+Reverse / forward KL & $\KL(G_x\|F_x)$ / $\KL(F_x\|G_x)$ \\
+JS divergence & $\frac12\KL(G_x\|M_x)+\frac12\KL(F_x\|M_x)$ \\
+Brier-induced discrepancy & $(g-f)^2$, comparing two forecast probabilities \\
+Total variation & $|g-f|$; also $W_1$ on binary labels $\{0,1\}$ at unit cost \\
+Hellinger distance & $\sqrt{\tfrac12[(\sqrt g-\sqrt f)^2+(\sqrt{1-g}-\sqrt{1-f})^2]}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Wasserstein-1 and TV are identical here, so they are not separate confirmations. JS is a divergence; Hellinger is the normalized distance, not its square. Raw values across diagnostic families have different units and normalizations.
+
+\textbf{Risk targets.} We evaluate expected log loss and scalar binary Brier risk under the original truth:
+\begin{align*}
+R_{\log}(G)&=\E_X[-p\log g-(1-p)\log(1-g)],\\[-2pt]
+R_{\mathrm B}(G)&=\E_X[p(1-g)^2+(1-p)g^2].
+\end{align*}
+Expectations over $Y$ are integrated analytically; averages over $X$ use the 2,000 sampled inputs. For either risk, $\Delta=R(G)-R(F)$ is positive for deterioration and negative for improvement. We also retain $|\Delta|$ as a distinct target. Brier-induced forecast discrepancy is not outcome Brier risk.
+
+\clearpage
+\section{Diagnostic responses to corruption}
+Figures~\ref{fig:label} and~\ref{fig:shuffle} show all six diagnostic families on the same forecasts. Individual seed trajectories are retained to distinguish average response from variability.
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figures/label_response.pdf}
+\caption{\textbf{Label noise.} Thin curves are the ten data seeds; the thick curve is their mean. Every mean diagnostic rises substantially at large corruption. Small-severity steps need not be monotone. Zero corruption compares an independent clean context with the reference, so its discrepancy need not be zero. Each panel has its own scale.}
+\label{fig:label}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figures/shuffle_response.pdf}
+\caption{\textbf{$X_2$ reassignment.} The same layout shows weaker and more variable responses. Full reassignment disrupts $X_2$ pairing while retaining $X_1$ signal, unlike 50\% label flips, which remove population label signal. Fresh permutations across levels also contribute to fluctuations; a curve's wiggles do not by themselves identify a mathematical cause.}
+\label{fig:shuffle}
+\end{figure}
+Raw score heights do not measure relative diagnostic quality, and the two intervention parameters are not comparable damage scales.
+
+\clearpage
+\section{Association with predictive risk}
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figures/diagnostics_vs_risk.pdf}
+\caption{\textbf{Forecast disagreement versus signed expected log-loss gap.} Every panel shows the same 110 seed--condition points, changing only the horizontal diagnostic. Above the dashed zero line, the candidate is worse than the reference; below it, the candidate is better. Gray points are clean contexts, orange circles label flips, and blue triangles feature reassignments. Points share controls within seed and are not 110 independent experiments.}
+\label{fig:risk}
+\end{figure}
+
+Larger discrepancies often accompany larger log-loss deterioration in this pool. However, disagreement is nonnegative and does not encode whether a candidate improves or worsens prediction. The reference forecast is finite-sample and imperfect: a candidate can disagree with it and nevertheless be closer to truth. In particular,
+\[
+R_{\log}(G)-R_{\log}(p)=\E_X\KL(p(\cdot\mid X)\|G_X)
+\]
+is truth-based log-loss regret, distinct from reference-based $\E_X\KL(G_X\|F_X)$.
+
+\subsection*{Ranking the 11 candidates within each seed}
+For each diagnostic and risk target, we calculate Spearman correlation across the 11 candidates separately in each seed, then average the ten coefficients (Table~\ref{tab:rank}). These are ordering statistics, not classification accuracies or calibrated reliability probabilities.
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.13}
+\input{rank_table.tex}
+\caption{Mean within-seed Spearman $\rho$. Columns refer to signed gaps $\Delta$ or absolute gaps $|\Delta|$. The SD column is the sample SD of the ten \emph{signed-log-gap} correlations, not a confidence interval. All four risk targets are reported separately.}
+\label{tab:rank}
+\end{table}
+
+Mean signed-log correlations differ by only $0.017$, with seed SDs $0.193$--$0.248$. No paired superiority test was performed. The larger JS mean does not establish a winner; severe cases can inflate rank agreement.
+
+\clearpage
+\section{Agreement, interpretation and remaining work}
+\begin{figure}[H]
+\centering\includegraphics[width=.80\linewidth]{figures/ranking_agreement.pdf}
+\caption{\textbf{Agreement between diagnostic rankings.} Kendall $\tau_b$ is calculated across the same 11 candidates within each seed, then averaged over ten seeds. Off-diagonal means range from about $0.91$ to $0.97$: the orderings are broadly similar, but not identical. Color indicates rank association, not statistical significance or an acceptance threshold.}
+\label{fig:agreement}
+\end{figure}
+\vspace{-4pt}
+\textbf{Risk magnitudes.} Table~\ref{tab:risk} anchors the scatter plots in expected log-loss units. The mean reference risk is $0.4480$, and the known-truth predictor's mean risk is $0.4316$. An independent clean candidate improves on the reference in 4 of the 10 seeds; the negative mean clean gap is not a guarantee of improvement.
+\begin{table}[H]
+\centering\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lrr}
+\toprule
+Context & Mean expected log loss & Mean gap $\Delta_{\log}$ \\
+\midrule
+Independent clean & 0.4443 & $-0.0037$ \\
+Full $X_2$ reassignment & 0.5120 & $+0.0640$ \\
+50\% label flips & 0.6940 & $+0.2460$ \\
+\bottomrule
+\end{tabular}
+\caption{Descriptive averages across ten seeds. The two maximum-corruption conditions are different interventions, not severity-matched treatments.}
+\label{tab:risk}
+\end{table}
+\vspace{-5pt}
+\textbf{What this establishes.} On this toy population, substantial label noise increases every mean diagnostic, and the six families largely agree on candidate rankings. Feature reassignment yields more variable paths. Similar rankings are a useful initial result; these figures do not establish which diagnostic is most informative on subtle failures.
+
+\textbf{Limitations and next questions.} There is one data law, one fixed TabPFN probe, two interventions and ten data seeds. No learned generator or real-world dataset is validated. The seeds change contexts, test inputs and corruption together; they do not calibrate a fixed-reference null. We report no universal raw-score cutoff, significance claim or confidence interval. A focused next analysis would separate mechanisms and examine low-corruption candidates before predeclaring paired uncertainty comparisons. Mathematical explanations and additional inference remain future work.
+
+\textbf{Reproducibility.} The saved experiments used Python 3.12.14, TabPFN package 6.4.1 with pretrained V2 weights, PyTorch 2.2.2, two ensemble estimators, four CPU threads and model seed 42. Probabilities were converted to float64, clipped at $10^{-12}$ and normalized consistently. This report redraws saved results without new inference. Alignment, probability and scoring-identity checks concern implementation consistency, not scientific significance.
+
+{\footnotesize\textbf{Saved evidence.} Full-precision tables and pointwise arrays are retained in \texttt{outputs/diagnostic-comparison-2026-11-16/}.}
+\end{document}

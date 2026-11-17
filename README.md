@@ -4,9 +4,11 @@ Oxford EIT CDT cohort research: how do different predictive diagnostics assess t
 
 ## Presentation-ready output
 
-**Latest milestone: results-focused presentation, aligned with the cohort results format.** Mathematical explanation is deferred. No new model inference was needed.
+**Latest milestone: four-page LaTeX results report, aligned with the cohort results format.** Mathematical explanation is deferred. No new model inference was needed.
 
-- [Current results-focused PowerPoint](presentations/2026-11-17/results-focused/predictive_diagnostics_results.pptx)
+- [Current four-page PDF report](reports/2026-11-17/diagnostic-comparison/predictive_diagnostics_results.pdf)
+- [LaTeX source bundle](reports/2026-11-17/diagnostic-comparison/latex_source.zip)
+- [Optional results-focused PowerPoint](presentations/2026-11-17/results-focused/predictive_diagnostics_results.pptx)
 - [Figure pack, captions and full summary](outputs/diagnostic-comparison-2026-11-16/README.md)
 - [Presentation notes and short spoken summary](outputs/diagnostic-comparison-2026-11-16/PRESENTATION_NOTES.md)
 - [Download four PNG/SVG figure pairs](outputs/diagnostic-comparison-2026-11-16/presentation_figures.zip)

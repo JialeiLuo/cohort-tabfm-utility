@@ -151,3 +151,7 @@ Stage D now includes an editable 16-slide PowerPoint and speaker notes: presenta
 ### Results-format revision — 17 November 2026
 
 Current presentation is presentations/2026-11-17/results-focused/predictive_diagnostics_results.pptx: 9 main slides and3 backup, emphasizing side-by-side empirical evidence in the cohort results format. This is an improved presentation of Stage D, not an additional experiment or theoretical result.
+
+### LaTeX results report — 17 November 2026
+
+The requested current output is the four-page PDF and source in reports/2026-11-17/diagnostic-comparison/. Slide decks are optional historical artifacts. Stage D results remain unchanged; further model runs, inference and mathematical work remain deferred.
